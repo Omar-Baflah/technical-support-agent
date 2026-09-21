@@ -1,0 +1,13 @@
+{
+  "mode": "offline_fallback_sklearn",
+  "labels": [
+    "authentication",
+    "network",
+    "deployment",
+    "database",
+    "gpu",
+    "api",
+    "package",
+    "general"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "transformers": {
+    "min_version": "4.40.0",
+    "notes": "Required for AutoModelFor* classes used by Model A/B."
+  },
+  "peft": {
+    "min_version": "0.10.0",
+    "notes": "Required for LoraConfig(target_modules=...)."
+  },
+  "trl": {
+    "min_version": "0.9.0",
+    "notes": "SFTTrainer constructor changed starting this version."
+  },
+  "torch": {
+    "min_version": "2.1.0",
+    "notes": "CUDA build required for QLoRA/bitsandbytes."
+  },
+  "bitsandbytes": {
+    "min_version": "0.43.0",
+    "notes": "Required only for QLoRA 4-bit quantization on CUDA."
+  },
+  "langgraph": {
+    "min_version": "0.2.0",
+    "notes": "Orchestration graph for the multi-model agent."
+  },
+  "fastapi": {
+    "min_version": "0.110.0",
+    "notes": "Serves the OpenAI-compatible endpoint."
+  }
+}

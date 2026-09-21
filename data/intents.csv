@@ -1,0 +1,241 @@
+text,label
+I cannot sign in after resetting MFA.,authentication
+My authenticator app lost its binding after I got a new phone.,authentication
+SSO login redirects me back to the login page in a loop.,authentication
+The password reset email never arrives.,authentication
+It says my session expired immediately after logging in.,authentication
+How do I enable multi-factor authentication for my account?,authentication
+I'm locked out after too many failed login attempts.,authentication
+Can I disable SSO and use a local password instead?,authentication
+My MFA codes are always rejected as invalid.,authentication
+The login page shows an invalid credentials error even with the right password.,authentication
+How long does a session token stay valid before I need to log in again?,authentication
+I need to reset MFA for a teammate who lost their phone.,authentication
+Two-factor authentication setup keeps failing at the QR code step.,authentication
+Why was my account automatically logged out?,authentication
+I'm running into this: password reset email missing.,authentication
+Ticket: two-factor setup broken.,authentication
+Quick question about SSO login redirect loop.,authentication
+Quick question about SAML login failure.,authentication
+We noticed forced logout issue in production.,authentication
+forced logout issue - any idea why?,authentication
+I'm running into this: invalid MFA code.,authentication
+Quick question about password reset email missing.,authentication
+I'm running into this: MFA reset after a new phone.,authentication
+Can you help me with session expiring immediately?,authentication
+I'm running into this: account locked after failed logins.,authentication
+SSO login redirect loop - any idea why?,authentication
+We noticed SSO login redirect loop in production.,authentication
+account locked after failed logins - any idea why?,authentication
+authenticator app not syncing - any idea why?,authentication
+Ticket: forced logout issue.,authentication
+The API times out only from the office VPN.,network
+I can't reach the support API from home but it works at the office.,network
+Requests hang for 30 seconds and then fail with a timeout.,network
+Is port 8000 supposed to be blocked from the public internet?,network
+My VPN client disconnects randomly every few minutes.,network
+DNS resolution for the internal API host is failing.,network
+The firewall seems to be blocking outbound requests to the API gateway.,network
+Split tunneling isn't routing internal traffic through the VPN.,network
+I'm getting connection refused errors when calling the API over VPN.,network
+Latency to the API spikes whenever the VPN reconnects.,network
+Can you check if there's a network outage affecting the API gateway?,network
+Our office proxy seems to be rewriting API requests incorrectly.,network
+The load balancer keeps dropping long-lived connections.,network
+We noticed connection refused from home network in production.,network
+I'm running into this: DNS resolution failing.,network
+Quick question about proxy rewriting requests.,network
+I'm running into this: connection refused from home network.,network
+Ticket: API timeout over office VPN.,network
+Ticket: latency spike after VPN reconnect.,network
+We noticed firewall blocking API gateway in production.,network
+Can you help me with DNS resolution failing?,network
+load balancer dropping connections - any idea why?,network
+I'm running into this: API timeout over office VPN.,network
+Can you help me with API timeout over office VPN?,network
+Ticket: port 8000 unreachable.,network
+Quick question about port 8000 unreachable.,network
+Ticket: load balancer dropping connections.,network
+Quick question about load balancer dropping connections.,network
+Quick question about DNS resolution failing.,network
+Can you help me with split tunneling misconfigured?,network
+My Docker deployment exits after startup.,deployment
+The container keeps restarting in a crash loop.,deployment
+Dokploy shows the deployment as failed with no clear error.,deployment
+docker compose up fails while pulling the postgres image.,deployment
+The health check endpoint returns a connection refused error after deploy.,deployment
+How do I set environment variables for the Dokploy deployment?,deployment
+Open WebUI can't connect to the support-agent container.,deployment
+The build step fails when installing requirements.txt in the Dockerfile.,deployment
+My deployment works locally but fails on the Dokploy server.,deployment
+The container logs show it exiting with code 1 immediately.,deployment
+How do I roll back to the previous Docker image version?,deployment
+Volumes aren't persisting data between container restarts.,deployment
+The compose stack starts but the API container never becomes healthy.,deployment
+We noticed rollback to previous image in production.,deployment
+Dokploy deployment failed - any idea why?,deployment
+Can you help me with Docker container exits after startup?,deployment
+I'm running into this: Dokploy deployment failed.,deployment
+Quick question about compose build failing.,deployment
+Can you help me with Open WebUI can't reach the agent container?,deployment
+I'm running into this: build step failing on requirements install.,deployment
+I'm running into this: volumes not persisting.,deployment
+Ticket: Open WebUI can't reach the agent container.,deployment
+container crash loop - any idea why?,deployment
+Ticket: rollback to previous image.,deployment
+I'm running into this: compose build failing.,deployment
+volumes not persisting - any idea why?,deployment
+We noticed health check returns connection refused in production.,deployment
+Can you help me with health check returns connection refused?,deployment
+env vars missing in Dokploy - any idea why?,deployment
+Can you help me with volumes not persisting?,deployment
+PostgreSQL connections are exhausted.,database
+We're seeing 'too many clients already' errors from Postgres.,database
+The database container won't accept new connections.,database
+How do I increase max_connections in postgresql.conf?,database
+Queries are hanging because of a long-running idle transaction.,database
+Database migrations didn't apply after the container restarted.,database
+Can you check pg_stat_activity for stuck queries?,database
+The connection pool size seems too small for our traffic.,database
+We lost data after a failed database migration.,database
+Postgres is using 98% of its connection pool and requests time out.,database
+How do I back up the support database before an upgrade?,database
+The database container restarts and wipes recent tickets.,database
+database wiped after restart - any idea why?,database
+Ticket: connection pool too small.,database
+backup before upgrade - any idea why?,database
+long-running idle transaction - any idea why?,database
+Ticket: database container refusing new connections.,database
+I'm running into this: backup before upgrade.,database
+Can you help me with connection pool too small?,database
+PostgreSQL connections exhausted - any idea why?,database
+We noticed database container refusing new connections in production.,database
+I'm running into this: max_connections too low.,database
+Can you help me with database wiped after restart?,database
+We noticed pg_stat_activity shows stuck queries in production.,database
+We noticed max_connections too low in production.,database
+migration failed on restart - any idea why?,database
+pg_stat_activity shows stuck queries - any idea why?,database
+Can you help me with pg_stat_activity shows stuck queries?,database
+We noticed too many clients already error in production.,database
+Can you help me with backup before upgrade?,database
+CUDA is available but training stays on CPU.,gpu
+What is QLoRA and when should I use it instead of LoRA?,gpu
+My GPU runs out of memory during fine-tuning.,gpu
+bitsandbytes fails to load with a CUDA version mismatch.,gpu
+How much GPU memory does 4-bit quantization save?,gpu
+Training is extremely slow even though a GPU is attached.,gpu
+Do I need a GPU to run QLoRA fine-tuning?,gpu
+What LoRA rank should I use for a small instruction model?,gpu
+nvidia-smi shows the GPU idle while training is supposedly running.,gpu
+Can I fine-tune with LoRA on CPU only?,gpu
+Why does device_map='auto' still place layers on CPU?,gpu
+How do I check if my PyTorch build has CUDA support?,gpu
+We noticed 4-bit quantization memory savings in production.,gpu
+I'm running into this: LoRA rank recommendation.,gpu
+Quick question about nvidia-smi shows idle GPU.,gpu
+Quick question about CUDA available but training on CPU.,gpu
+Ticket: 4-bit quantization memory savings.,gpu
+I'm running into this: 4-bit quantization memory savings.,gpu
+Can you help me with GPU out of memory during fine-tuning?,gpu
+We noticed bitsandbytes CUDA version mismatch in production.,gpu
+I'm running into this: CUDA available but training on CPU.,gpu
+Ticket: device_map auto placing layers on CPU.,gpu
+Ticket: QLoRA vs LoRA question.,gpu
+Quick question about torch build missing CUDA support.,gpu
+I'm running into this: training slow despite GPU.,gpu
+Ticket: torch build missing CUDA support.,gpu
+GPU out of memory during fine-tuning - any idea why?,gpu
+Quick question about 4-bit quantization memory savings.,gpu
+I'm running into this: bitsandbytes CUDA version mismatch.,gpu
+Ticket: CUDA available but training on CPU.,gpu
+The endpoint returns HTTP 422.,api
+Why am I getting a 429 rate limit error?,api
+The API returned a 503 right after we redeployed.,api
+What does 'no user message provided' mean in the error response?,api
+Does the API support streaming responses?,api
+How many requests per minute is the rate limit?,api
+The /v1/chat/completions call fails schema validation.,api
+What's the correct request body format for the chat completions endpoint?,api
+"Setting stream to true returns an error, is that expected?",api
+The API key in the Authorization header is being rejected.,api
+What does the /v1/models endpoint return?,api
+We're getting intermittent 500 errors from the chat endpoint.,api
+Ticket: endpoint returns HTTP 422.,api
+I'm running into this: 503 right after redeploy.,api
+We noticed 503 right after redeploy in production.,api
+503 right after redeploy - any idea why?,api
+Ticket: rate limit per minute.,api
+Quick question about streaming not supported question.,api
+v1/models endpoint question - any idea why?,api
+I'm running into this: chat completions schema validation failing.,api
+We noticed no user message provided error in production.,api
+Can you help me with no user message provided error?,api
+Can you help me with intermittent 500 errors from chat endpoint?,api
+Ticket: intermittent 500 errors from chat endpoint.,api
+I'm running into this: streaming not supported question.,api
+We noticed endpoint returns HTTP 422 in production.,api
+Ticket: 503 right after redeploy.,api
+Quick question about intermittent 500 errors from chat endpoint.,api
+Ticket: chat completions schema validation failing.,api
+We noticed API key rejected in Authorization header in production.,api
+Which version of transformers supports this?,package
+Do I need peft 0.10 or newer for LoraConfig target_modules?,package
+"Upgrading torch broke tokenizer loading, why?",package
+What trl version does SFTTrainer require?,package
+Is bitsandbytes required if I'm not using QLoRA?,package
+Which accelerate version is compatible with our training scripts?,package
+"requirements.txt pins an old scikit-learn, can I upgrade it safely?",package
+Does datasets 2.x work with our current transformers version?,package
+What's the minimum Python version for this project?,package
+Are there known conflicts between trl and peft versions?,package
+Which package provides AutoModelForQuestionAnswering?,package
+Can I mix a newer transformers with an older tokenizers package?,package
+trl SFTTrainer version requirement - any idea why?,package
+Can you help me with bitsandbytes only needed for QLoRA?,package
+We noticed bitsandbytes only needed for QLoRA in production.,package
+transformers version compatibility - any idea why?,package
+minimum Python version question - any idea why?,package
+Can you help me with transformers version compatibility?,package
+We noticed minimum Python version question in production.,package
+Quick question about transformers version compatibility.,package
+Ticket: trl SFTTrainer version requirement.,package
+bitsandbytes only needed for QLoRA - any idea why?,package
+Can you help me with torch upgrade breaking tokenizer?,package
+Ticket: datasets version compatibility.,package
+Quick question about scikit-learn upgrade safety.,package
+Quick question about accelerate version compatibility.,package
+I'm running into this: trl SFTTrainer version requirement.,package
+Quick question about trl SFTTrainer version requirement.,package
+We noticed peft version for LoraConfig in production.,package
+Can you help me with scikit-learn upgrade safety?,package
+Explain what LoRA is.,general
+What does this support system actually do?,general
+Give me an overview of how requests are routed.,general
+What happens when a request can't be resolved automatically?,general
+How does Langfuse tracing help with debugging?,general
+What's the difference between Model A and Model B?,general
+Can you summarize how the three specialist models work together?,general
+What is a LangGraph orchestrator?,general
+Why does the system escalate some requests to a human?,general
+What is the purpose of the router in this architecture?,general
+How is this different from just using one large language model?,general
+What should I read first to understand this project?,general
+Ticket: where to start reading about this project.,general
+I'm running into this: purpose of the router.,general
+Can you help me with purpose of the router?,general
+Quick question about Langfuse tracing purpose.,general
+Can you help me with why some requests get escalated?,general
+We noticed difference between Model A and Model B in production.,general
+I'm running into this: how the specialists work together.,general
+Ticket: what LoRA means.,general
+I'm running into this: where to start reading about this project.,general
+Can you help me with what LoRA means?,general
+how the specialists work together - any idea why?,general
+Quick question about purpose of the router.,general
+We noticed why some requests get escalated in production.,general
+Quick question about what a LangGraph orchestrator is.,general
+what LoRA means - any idea why?,general
+Ticket: what a LangGraph orchestrator is.,general
+Ticket: Langfuse tracing purpose.,general
+I'm running into this: Langfuse tracing purpose.,general

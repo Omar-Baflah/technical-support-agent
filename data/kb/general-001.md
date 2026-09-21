@@ -1,0 +1,3 @@
+# System Overview
+
+The Multi-Model Agentic Technical Support System combines three fine-tuned specialist models behind a single OpenAI-compatible endpoint. Model A classifies the intent of an incoming request. Model B answers documentation questions by extracting an exact span from trusted knowledge-base passages. Model C is an instruction-tuned specialist fine-tuned with LoRA that synthesizes troubleshooting guidance, tool results, and final responses. A LangGraph orchestrator routes each request to the correct specialist or tool and records a Langfuse trace for every step. Requests that involve production outages, data loss, or security incidents are always escalated to a human rather than answered automatically.

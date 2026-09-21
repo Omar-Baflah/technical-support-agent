@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.git
+.gitignore
+.env
+*.egg-info
+.pytest_cache
+openwebui_data/
+models/*_ckpts/
+models/qa_model_ckpts/

@@ -1,0 +1,8 @@
+{
+  "task": "question_answering",
+  "requested_model": "distilbert-base-uncased",
+  "mode": "offline_fallback",
+  "reason": "OSError: Can't load the configuration of 'distilbert-base-uncased'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'distilbert-base-uncased' is the correct path to a directory containing a config.json file",
+  "fallback_architecture": null,
+  "vocab_size": null
+}

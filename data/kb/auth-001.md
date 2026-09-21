@@ -1,0 +1,3 @@
+# Authentication and MFA
+
+The support platform uses short-lived session tokens that expire after 60 minutes of inactivity. Multi-factor authentication (MFA) is required for all accounts. To reset MFA after changing your phone, an administrator must run the 'reset-mfa' command from the admin console, which revokes the old authenticator binding and issues a new enrollment QR code. Users cannot self-service an MFA reset for security reasons. Single sign-on (SSO) is provided through SAML 2.0, and SSO sessions are independent of the local password policy. The local password policy requires a minimum length of 12 characters and blocks the 10 most recently used passwords.

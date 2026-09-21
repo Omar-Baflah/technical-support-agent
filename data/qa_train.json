@@ -1,0 +1,282 @@
+[
+  {
+    "id": "auth-001-71",
+    "doc_id": "auth-001",
+    "context": "The support platform uses short-lived session tokens that expire after 60 minutes of inactivity. Multi-factor authentication (MFA) is required for all accounts. To reset MFA after changing your phone, an administrator must run the 'reset-mfa' command from the admin console, which revokes the old authenticator binding and issues a new enrollment QR code. Users cannot self-service an MFA reset for security reasons. Single sign-on (SSO) is provided through SAML 2.0, and SSO sessions are independent of the local password policy. The local password policy requires a minimum length of 12 characters and blocks the 10 most recently used passwords.",
+    "question": "How long does a session token stay valid before expiring?",
+    "answer_text": "60 minutes",
+    "answer_start": 71
+  },
+  {
+    "id": "auth-001-201",
+    "doc_id": "auth-001",
+    "context": "The support platform uses short-lived session tokens that expire after 60 minutes of inactivity. Multi-factor authentication (MFA) is required for all accounts. To reset MFA after changing your phone, an administrator must run the 'reset-mfa' command from the admin console, which revokes the old authenticator binding and issues a new enrollment QR code. Users cannot self-service an MFA reset for security reasons. Single sign-on (SSO) is provided through SAML 2.0, and SSO sessions are independent of the local password policy. The local password policy requires a minimum length of 12 characters and blocks the 10 most recently used passwords.",
+    "question": "Who can reset MFA after a user changes phones?",
+    "answer_text": "an administrator",
+    "answer_start": 201
+  },
+  {
+    "id": "auth-001-231",
+    "doc_id": "auth-001",
+    "context": "The support platform uses short-lived session tokens that expire after 60 minutes of inactivity. Multi-factor authentication (MFA) is required for all accounts. To reset MFA after changing your phone, an administrator must run the 'reset-mfa' command from the admin console, which revokes the old authenticator binding and issues a new enrollment QR code. Users cannot self-service an MFA reset for security reasons. Single sign-on (SSO) is provided through SAML 2.0, and SSO sessions are independent of the local password policy. The local password policy requires a minimum length of 12 characters and blocks the 10 most recently used passwords.",
+    "question": "What command does an administrator run to reset MFA?",
+    "answer_text": "'reset-mfa'",
+    "answer_start": 231
+  },
+  {
+    "id": "auth-001-458",
+    "doc_id": "auth-001",
+    "context": "The support platform uses short-lived session tokens that expire after 60 minutes of inactivity. Multi-factor authentication (MFA) is required for all accounts. To reset MFA after changing your phone, an administrator must run the 'reset-mfa' command from the admin console, which revokes the old authenticator binding and issues a new enrollment QR code. Users cannot self-service an MFA reset for security reasons. Single sign-on (SSO) is provided through SAML 2.0, and SSO sessions are independent of the local password policy. The local password policy requires a minimum length of 12 characters and blocks the 10 most recently used passwords.",
+    "question": "What protocol provides single sign-on?",
+    "answer_text": "SAML 2.0",
+    "answer_start": 458
+  },
+  {
+    "id": "auth-001-586",
+    "doc_id": "auth-001",
+    "context": "The support platform uses short-lived session tokens that expire after 60 minutes of inactivity. Multi-factor authentication (MFA) is required for all accounts. To reset MFA after changing your phone, an administrator must run the 'reset-mfa' command from the admin console, which revokes the old authenticator binding and issues a new enrollment QR code. Users cannot self-service an MFA reset for security reasons. Single sign-on (SSO) is provided through SAML 2.0, and SSO sessions are independent of the local password policy. The local password policy requires a minimum length of 12 characters and blocks the 10 most recently used passwords.",
+    "question": "What is the minimum password length required?",
+    "answer_text": "12 characters",
+    "answer_start": 586
+  },
+  {
+    "id": "auth-001-615",
+    "doc_id": "auth-001",
+    "context": "The support platform uses short-lived session tokens that expire after 60 minutes of inactivity. Multi-factor authentication (MFA) is required for all accounts. To reset MFA after changing your phone, an administrator must run the 'reset-mfa' command from the admin console, which revokes the old authenticator binding and issues a new enrollment QR code. Users cannot self-service an MFA reset for security reasons. Single sign-on (SSO) is provided through SAML 2.0, and SSO sessions are independent of the local password policy. The local password policy requires a minimum length of 12 characters and blocks the 10 most recently used passwords.",
+    "question": "How many recently used passwords are blocked from reuse?",
+    "answer_text": "10",
+    "answer_start": 615
+  },
+  {
+    "id": "network-001-239",
+    "doc_id": "network-001",
+    "context": "Office VPN clients use split-tunneling, so only traffic destined for internal subnets 10.0.0.0/8 and 172.16.0.0/12 is routed through the VPN tunnel; all other traffic uses the local internet connection directly. The API gateway listens on port 8000 and is reachable from the VPN but is blocked from the public internet by the corporate firewall. If API calls time out only when connected to the office VPN, the most common cause is a stale VPN route table entry, which is fixed by disconnecting and reconnecting the VPN client. The default request timeout for the API gateway is 30 seconds.",
+    "question": "What port does the API gateway listen on?",
+    "answer_text": "port 8000",
+    "answer_start": 239
+  },
+  {
+    "id": "network-001-432",
+    "doc_id": "network-001",
+    "context": "Office VPN clients use split-tunneling, so only traffic destined for internal subnets 10.0.0.0/8 and 172.16.0.0/12 is routed through the VPN tunnel; all other traffic uses the local internet connection directly. The API gateway listens on port 8000 and is reachable from the VPN but is blocked from the public internet by the corporate firewall. If API calls time out only when connected to the office VPN, the most common cause is a stale VPN route table entry, which is fixed by disconnecting and reconnecting the VPN client. The default request timeout for the API gateway is 30 seconds.",
+    "question": "What is the most common cause of API timeouts on the office VPN?",
+    "answer_text": "a stale VPN route table entry",
+    "answer_start": 432
+  },
+  {
+    "id": "network-001-579",
+    "doc_id": "network-001",
+    "context": "Office VPN clients use split-tunneling, so only traffic destined for internal subnets 10.0.0.0/8 and 172.16.0.0/12 is routed through the VPN tunnel; all other traffic uses the local internet connection directly. The API gateway listens on port 8000 and is reachable from the VPN but is blocked from the public internet by the corporate firewall. If API calls time out only when connected to the office VPN, the most common cause is a stale VPN route table entry, which is fixed by disconnecting and reconnecting the VPN client. The default request timeout for the API gateway is 30 seconds.",
+    "question": "What is the default request timeout for the API gateway?",
+    "answer_text": "30 seconds",
+    "answer_start": 579
+  },
+  {
+    "id": "network-001-86",
+    "doc_id": "network-001",
+    "context": "Office VPN clients use split-tunneling, so only traffic destined for internal subnets 10.0.0.0/8 and 172.16.0.0/12 is routed through the VPN tunnel; all other traffic uses the local internet connection directly. The API gateway listens on port 8000 and is reachable from the VPN but is blocked from the public internet by the corporate firewall. If API calls time out only when connected to the office VPN, the most common cause is a stale VPN route table entry, which is fixed by disconnecting and reconnecting the VPN client. The default request timeout for the API gateway is 30 seconds.",
+    "question": "Which internal subnets are routed through the VPN tunnel?",
+    "answer_text": "10.0.0.0/8 and 172.16.0.0/12",
+    "answer_start": 86
+  },
+  {
+    "id": "network-001-481",
+    "doc_id": "network-001",
+    "context": "Office VPN clients use split-tunneling, so only traffic destined for internal subnets 10.0.0.0/8 and 172.16.0.0/12 is routed through the VPN tunnel; all other traffic uses the local internet connection directly. The API gateway listens on port 8000 and is reachable from the VPN but is blocked from the public internet by the corporate firewall. If API calls time out only when connected to the office VPN, the most common cause is a stale VPN route table entry, which is fixed by disconnecting and reconnecting the VPN client. The default request timeout for the API gateway is 30 seconds.",
+    "question": "What fixes a stale VPN route table entry?",
+    "answer_text": "disconnecting and reconnecting the VPN client",
+    "answer_start": 481
+  },
+  {
+    "id": "deploy-001-67",
+    "doc_id": "deploy-001",
+    "context": "The support-agent service is packaged as a Docker image built from python:3.11-slim and must expose port 8000 for the FastAPI application. In docker-compose.yml, the service depends on a postgres:16 container and an Open WebUI container. When a container exits immediately after startup, the most common cause is a missing environment variable in the .env file, which crashes the app during configuration loading. Dokploy deploys the stack from a Git repository as a Docker Compose application and requires environment variables to be set in the Dokploy dashboard rather than committed to the repository. After deployment, the /health endpoint must return HTTP 200 before Open WebUI is pointed at the service.",
+    "question": "What base image is the support-agent Docker image built from?",
+    "answer_text": "python:3.11-slim",
+    "answer_start": 67
+  },
+  {
+    "id": "deploy-001-313",
+    "doc_id": "deploy-001",
+    "context": "The support-agent service is packaged as a Docker image built from python:3.11-slim and must expose port 8000 for the FastAPI application. In docker-compose.yml, the service depends on a postgres:16 container and an Open WebUI container. When a container exits immediately after startup, the most common cause is a missing environment variable in the .env file, which crashes the app during configuration loading. Dokploy deploys the stack from a Git repository as a Docker Compose application and requires environment variables to be set in the Dokploy dashboard rather than committed to the repository. After deployment, the /health endpoint must return HTTP 200 before Open WebUI is pointed at the service.",
+    "question": "What is the most common cause of a container exiting immediately after startup?",
+    "answer_text": "a missing environment variable in the .env file",
+    "answer_start": 313
+  },
+  {
+    "id": "deploy-001-542",
+    "doc_id": "deploy-001",
+    "context": "The support-agent service is packaged as a Docker image built from python:3.11-slim and must expose port 8000 for the FastAPI application. In docker-compose.yml, the service depends on a postgres:16 container and an Open WebUI container. When a container exits immediately after startup, the most common cause is a missing environment variable in the .env file, which crashes the app during configuration loading. Dokploy deploys the stack from a Git repository as a Docker Compose application and requires environment variables to be set in the Dokploy dashboard rather than committed to the repository. After deployment, the /health endpoint must return HTTP 200 before Open WebUI is pointed at the service.",
+    "question": "Where must Dokploy environment variables be set?",
+    "answer_text": "the Dokploy dashboard",
+    "answer_start": 542
+  },
+  {
+    "id": "deploy-001-656",
+    "doc_id": "deploy-001",
+    "context": "The support-agent service is packaged as a Docker image built from python:3.11-slim and must expose port 8000 for the FastAPI application. In docker-compose.yml, the service depends on a postgres:16 container and an Open WebUI container. When a container exits immediately after startup, the most common cause is a missing environment variable in the .env file, which crashes the app during configuration loading. Dokploy deploys the stack from a Git repository as a Docker Compose application and requires environment variables to be set in the Dokploy dashboard rather than committed to the repository. After deployment, the /health endpoint must return HTTP 200 before Open WebUI is pointed at the service.",
+    "question": "What must the /health endpoint return before Open WebUI is connected?",
+    "answer_text": "HTTP 200",
+    "answer_start": 656
+  },
+  {
+    "id": "deploy-001-100",
+    "doc_id": "deploy-001",
+    "context": "The support-agent service is packaged as a Docker image built from python:3.11-slim and must expose port 8000 for the FastAPI application. In docker-compose.yml, the service depends on a postgres:16 container and an Open WebUI container. When a container exits immediately after startup, the most common cause is a missing environment variable in the .env file, which crashes the app during configuration loading. Dokploy deploys the stack from a Git repository as a Docker Compose application and requires environment variables to be set in the Dokploy dashboard rather than committed to the repository. After deployment, the /health endpoint must return HTTP 200 before Open WebUI is pointed at the service.",
+    "question": "What port must the FastAPI application expose?",
+    "answer_text": "port 8000",
+    "answer_start": 100
+  },
+  {
+    "id": "database-001-80",
+    "doc_id": "database-001",
+    "context": "The support database runs PostgreSQL 16 with a default max_connections value of 100. Each FastAPI worker opens a small connection pool, so when connections are exhausted, new requests receive a 'too many clients already' error from Postgres. If PostgreSQL connections are exhausted, the recommended fix is to reduce the per-worker pool size or increase max_connections in postgresql.conf and restart the database container. Long-running idle transactions are the most frequent root cause of connection exhaustion and can be found with the pg_stat_activity view. Database migrations are applied automatically on container startup by an init script.",
+    "question": "What is the default max_connections value for the support database?",
+    "answer_text": "100",
+    "answer_start": 80
+  },
+  {
+    "id": "database-001-194",
+    "doc_id": "database-001",
+    "context": "The support database runs PostgreSQL 16 with a default max_connections value of 100. Each FastAPI worker opens a small connection pool, so when connections are exhausted, new requests receive a 'too many clients already' error from Postgres. If PostgreSQL connections are exhausted, the recommended fix is to reduce the per-worker pool size or increase max_connections in postgresql.conf and restart the database container. Long-running idle transactions are the most frequent root cause of connection exhaustion and can be found with the pg_stat_activity view. Database migrations are applied automatically on container startup by an init script.",
+    "question": "What error appears when Postgres connections are exhausted?",
+    "answer_text": "'too many clients already'",
+    "answer_start": 194
+  },
+  {
+    "id": "database-001-424",
+    "doc_id": "database-001",
+    "context": "The support database runs PostgreSQL 16 with a default max_connections value of 100. Each FastAPI worker opens a small connection pool, so when connections are exhausted, new requests receive a 'too many clients already' error from Postgres. If PostgreSQL connections are exhausted, the recommended fix is to reduce the per-worker pool size or increase max_connections in postgresql.conf and restart the database container. Long-running idle transactions are the most frequent root cause of connection exhaustion and can be found with the pg_stat_activity view. Database migrations are applied automatically on container startup by an init script.",
+    "question": "What is the most frequent root cause of connection exhaustion?",
+    "answer_text": "Long-running idle transactions",
+    "answer_start": 424
+  },
+  {
+    "id": "database-001-539",
+    "doc_id": "database-001",
+    "context": "The support database runs PostgreSQL 16 with a default max_connections value of 100. Each FastAPI worker opens a small connection pool, so when connections are exhausted, new requests receive a 'too many clients already' error from Postgres. If PostgreSQL connections are exhausted, the recommended fix is to reduce the per-worker pool size or increase max_connections in postgresql.conf and restart the database container. Long-running idle transactions are the most frequent root cause of connection exhaustion and can be found with the pg_stat_activity view. Database migrations are applied automatically on container startup by an init script.",
+    "question": "What view can be used to find stuck queries?",
+    "answer_text": "pg_stat_activity",
+    "answer_start": 539
+  },
+  {
+    "id": "database-001-26",
+    "doc_id": "database-001",
+    "context": "The support database runs PostgreSQL 16 with a default max_connections value of 100. Each FastAPI worker opens a small connection pool, so when connections are exhausted, new requests receive a 'too many clients already' error from Postgres. If PostgreSQL connections are exhausted, the recommended fix is to reduce the per-worker pool size or increase max_connections in postgresql.conf and restart the database container. Long-running idle transactions are the most frequent root cause of connection exhaustion and can be found with the pg_stat_activity view. Database migrations are applied automatically on container startup by an init script.",
+    "question": "What version of PostgreSQL does the support database run?",
+    "answer_text": "PostgreSQL 16",
+    "answer_start": 26
+  },
+  {
+    "id": "gpu-001-224",
+    "doc_id": "gpu-001",
+    "context": "LoRA (Low-Rank Adaptation) fine-tunes a small number of additional parameters instead of updating every weight in a base model, which makes fine-tuning much cheaper. QLoRA extends LoRA by quantizing the frozen base model to 4-bit precision with bitsandbytes, which reduces GPU memory usage enough to fine-tune larger models on a single consumer GPU. QLoRA requires a CUDA-capable GPU and the bitsandbytes library; on a machine without CUDA, training must fall back to full-precision LoRA on CPU, which is slower but produces the same adapter format. If CUDA is available but training still runs on CPU, the most common cause is that the installed PyTorch build does not include CUDA support and must be reinstalled.",
+    "question": "What does QLoRA quantize the base model to?",
+    "answer_text": "4-bit precision",
+    "answer_start": 224
+  },
+  {
+    "id": "gpu-001-245",
+    "doc_id": "gpu-001",
+    "context": "LoRA (Low-Rank Adaptation) fine-tunes a small number of additional parameters instead of updating every weight in a base model, which makes fine-tuning much cheaper. QLoRA extends LoRA by quantizing the frozen base model to 4-bit precision with bitsandbytes, which reduces GPU memory usage enough to fine-tune larger models on a single consumer GPU. QLoRA requires a CUDA-capable GPU and the bitsandbytes library; on a machine without CUDA, training must fall back to full-precision LoRA on CPU, which is slower but produces the same adapter format. If CUDA is available but training still runs on CPU, the most common cause is that the installed PyTorch build does not include CUDA support and must be reinstalled.",
+    "question": "What library does QLoRA use for quantization?",
+    "answer_text": "bitsandbytes",
+    "answer_start": 245
+  },
+  {
+    "id": "gpu-001-365",
+    "doc_id": "gpu-001",
+    "context": "LoRA (Low-Rank Adaptation) fine-tunes a small number of additional parameters instead of updating every weight in a base model, which makes fine-tuning much cheaper. QLoRA extends LoRA by quantizing the frozen base model to 4-bit precision with bitsandbytes, which reduces GPU memory usage enough to fine-tune larger models on a single consumer GPU. QLoRA requires a CUDA-capable GPU and the bitsandbytes library; on a machine without CUDA, training must fall back to full-precision LoRA on CPU, which is slower but produces the same adapter format. If CUDA is available but training still runs on CPU, the most common cause is that the installed PyTorch build does not include CUDA support and must be reinstalled.",
+    "question": "What does QLoRA require to run?",
+    "answer_text": "a CUDA-capable GPU",
+    "answer_start": 365
+  },
+  {
+    "id": "gpu-001-633",
+    "doc_id": "gpu-001",
+    "context": "LoRA (Low-Rank Adaptation) fine-tunes a small number of additional parameters instead of updating every weight in a base model, which makes fine-tuning much cheaper. QLoRA extends LoRA by quantizing the frozen base model to 4-bit precision with bitsandbytes, which reduces GPU memory usage enough to fine-tune larger models on a single consumer GPU. QLoRA requires a CUDA-capable GPU and the bitsandbytes library; on a machine without CUDA, training must fall back to full-precision LoRA on CPU, which is slower but produces the same adapter format. If CUDA is available but training still runs on CPU, the most common cause is that the installed PyTorch build does not include CUDA support and must be reinstalled.",
+    "question": "What is the most common cause of training running on CPU despite CUDA being available?",
+    "answer_text": "the installed PyTorch build does not include CUDA support",
+    "answer_start": 633
+  },
+  {
+    "id": "api-001-30",
+    "doc_id": "api-001",
+    "context": "The support-agent API returns HTTP 422 when the request body fails schema validation, most often because a required field such as 'messages' is missing or empty. HTTP 429 is returned when a client exceeds the rate limit of 60 requests per minute per API key. HTTP 503 is returned when the underlying model service is unavailable, for example during a deployment rollout. The /v1/chat/completions endpoint is OpenAI-compatible and does not support the 'stream' parameter in this version of the service; setting stream to true returns HTTP 400.",
+    "question": "What HTTP status code is returned when the request body fails schema validation?",
+    "answer_text": "HTTP 422",
+    "answer_start": 30
+  },
+  {
+    "id": "api-001-223",
+    "doc_id": "api-001",
+    "context": "The support-agent API returns HTTP 422 when the request body fails schema validation, most often because a required field such as 'messages' is missing or empty. HTTP 429 is returned when a client exceeds the rate limit of 60 requests per minute per API key. HTTP 503 is returned when the underlying model service is unavailable, for example during a deployment rollout. The /v1/chat/completions endpoint is OpenAI-compatible and does not support the 'stream' parameter in this version of the service; setting stream to true returns HTTP 400.",
+    "question": "What is the rate limit per API key?",
+    "answer_text": "60 requests per minute",
+    "answer_start": 223
+  },
+  {
+    "id": "api-001-259",
+    "doc_id": "api-001",
+    "context": "The support-agent API returns HTTP 422 when the request body fails schema validation, most often because a required field such as 'messages' is missing or empty. HTTP 429 is returned when a client exceeds the rate limit of 60 requests per minute per API key. HTTP 503 is returned when the underlying model service is unavailable, for example during a deployment rollout. The /v1/chat/completions endpoint is OpenAI-compatible and does not support the 'stream' parameter in this version of the service; setting stream to true returns HTTP 400.",
+    "question": "What HTTP status code is returned when the model service is unavailable?",
+    "answer_text": "HTTP 503",
+    "answer_start": 259
+  },
+  {
+    "id": "api-001-525",
+    "doc_id": "api-001",
+    "context": "The support-agent API returns HTTP 422 when the request body fails schema validation, most often because a required field such as 'messages' is missing or empty. HTTP 429 is returned when a client exceeds the rate limit of 60 requests per minute per API key. HTTP 503 is returned when the underlying model service is unavailable, for example during a deployment rollout. The /v1/chat/completions endpoint is OpenAI-compatible and does not support the 'stream' parameter in this version of the service; setting stream to true returns HTTP 400.",
+    "question": "What happens if the stream parameter is set to true?",
+    "answer_text": "returns HTTP 400",
+    "answer_start": 525
+  },
+  {
+    "id": "package-001-48",
+    "doc_id": "package-001",
+    "context": "The support-agent requires transformers version 4.40 or newer to support the AutoModelForSequenceClassification and AutoModelForQuestionAnswering classes used by Model A and Model B. The peft library must be version 0.10 or newer to use LoraConfig with the target_modules list required for Model C. The trl library's SFTTrainer changed its constructor arguments in version 0.9, so the training script targets trl>=0.9. Package versions are pinned in requirements.txt, and upgrading torch independently of transformers can break tokenizer serialization.",
+    "question": "What is the minimum required transformers version?",
+    "answer_text": "4.40",
+    "answer_start": 48
+  },
+  {
+    "id": "package-001-216",
+    "doc_id": "package-001",
+    "context": "The support-agent requires transformers version 4.40 or newer to support the AutoModelForSequenceClassification and AutoModelForQuestionAnswering classes used by Model A and Model B. The peft library must be version 0.10 or newer to use LoraConfig with the target_modules list required for Model C. The trl library's SFTTrainer changed its constructor arguments in version 0.9, so the training script targets trl>=0.9. Package versions are pinned in requirements.txt, and upgrading torch independently of transformers can break tokenizer serialization.",
+    "question": "What is the minimum required peft version?",
+    "answer_text": "0.10",
+    "answer_start": 216
+  },
+  {
+    "id": "package-001-373",
+    "doc_id": "package-001",
+    "context": "The support-agent requires transformers version 4.40 or newer to support the AutoModelForSequenceClassification and AutoModelForQuestionAnswering classes used by Model A and Model B. The peft library must be version 0.10 or newer to use LoraConfig with the target_modules list required for Model C. The trl library's SFTTrainer changed its constructor arguments in version 0.9, so the training script targets trl>=0.9. Package versions are pinned in requirements.txt, and upgrading torch independently of transformers can break tokenizer serialization.",
+    "question": "Starting from which trl version did SFTTrainer change its constructor arguments?",
+    "answer_text": "0.9",
+    "answer_start": 373
+  },
+  {
+    "id": "general-001-145",
+    "doc_id": "general-001",
+    "context": "The Multi-Model Agentic Technical Support System combines three fine-tuned specialist models behind a single OpenAI-compatible endpoint. Model A classifies the intent of an incoming request. Model B answers documentation questions by extracting an exact span from trusted knowledge-base passages. Model C is an instruction-tuned specialist fine-tuned with LoRA that synthesizes troubleshooting guidance, tool results, and final responses. A LangGraph orchestrator routes each request to the correct specialist or tool and records a Langfuse trace for every step. Requests that involve production outages, data loss, or security incidents are always escalated to a human rather than answered automatically.",
+    "question": "What does Model A do?",
+    "answer_text": "classifies the intent of an incoming request",
+    "answer_start": 145
+  },
+  {
+    "id": "general-001-199",
+    "doc_id": "general-001",
+    "context": "The Multi-Model Agentic Technical Support System combines three fine-tuned specialist models behind a single OpenAI-compatible endpoint. Model A classifies the intent of an incoming request. Model B answers documentation questions by extracting an exact span from trusted knowledge-base passages. Model C is an instruction-tuned specialist fine-tuned with LoRA that synthesizes troubleshooting guidance, tool results, and final responses. A LangGraph orchestrator routes each request to the correct specialist or tool and records a Langfuse trace for every step. Requests that involve production outages, data loss, or security incidents are always escalated to a human rather than answered automatically.",
+    "question": "What does Model B do?",
+    "answer_text": "answers documentation questions by extracting an exact span from trusted knowledge-base passages",
+    "answer_start": 199
+  },
+  {
+    "id": "general-001-585",
+    "doc_id": "general-001",
+    "context": "The Multi-Model Agentic Technical Support System combines three fine-tuned specialist models behind a single OpenAI-compatible endpoint. Model A classifies the intent of an incoming request. Model B answers documentation questions by extracting an exact span from trusted knowledge-base passages. Model C is an instruction-tuned specialist fine-tuned with LoRA that synthesizes troubleshooting guidance, tool results, and final responses. A LangGraph orchestrator routes each request to the correct specialist or tool and records a Langfuse trace for every step. Requests that involve production outages, data loss, or security incidents are always escalated to a human rather than answered automatically.",
+    "question": "What kind of requests are always escalated to a human?",
+    "answer_text": "production outages, data loss, or security incidents",
+    "answer_start": 585
+  }
+]

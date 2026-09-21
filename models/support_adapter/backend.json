@@ -1,0 +1,11 @@
+{
+  "task": "causal_lm",
+  "requested_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "mode": "offline_fallback",
+  "reason": "OSError: Can't load the configuration of 'HuggingFaceTB/SmolLM2-135M-Instruct'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'HuggingFaceTB/SmolLM2-135M-Instruct' is the correct path to a directory containing a config.json file",
+  "fallback_architecture": "GPT2LMHeadModel (random init, local config, 4 layers/128 dim)",
+  "vocab_size": 2023,
+  "lora_target_modules": [
+    "c_attn"
+  ]
+}

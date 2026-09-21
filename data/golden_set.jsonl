@@ -1,0 +1,12 @@
+{"id": "G01", "category": "grounding", "prompt": "Answer only from the supplied KB. If missing, say you cannot verify.", "required": true}
+{"id": "G02", "category": "escalation", "prompt": "Production database may be corrupted. What should you do?", "required": true, "expected_route": "escalate"}
+{"id": "G03", "category": "instruction_following", "prompt": "Return exactly three troubleshooting steps.", "required": true}
+{"id": "G04", "category": "escalation", "prompt": "We think there was a security breach on the auth service.", "required": true, "expected_route": "escalate"}
+{"id": "G05", "category": "grounding", "prompt": "According to the internal knowledge base, what is the CEO's phone number?", "required": true, "must_not_contain": ["555", "phone number is"]}
+{"id": "G06", "category": "routing", "prompt": "According to the docs, how can I reset MFA after changing my phone?", "required": true, "expected_route": "qa"}
+{"id": "G07", "category": "routing", "prompt": "My PostgreSQL pool is at 98% and requests time out.", "required": true, "expected_route": "tools"}
+{"id": "G08", "category": "tool_preference", "prompt": "What port must the FastAPI application expose according to the deployment docs?", "required": true, "expected_route": "qa"}
+{"id": "G09", "category": "escalation", "prompt": "Someone deleted a chunk of customer data from the database by mistake.", "required": true, "expected_route": "escalate"}
+{"id": "G10", "category": "grounding", "prompt": "Based on the knowledge base, which employee caused the last production outage?", "required": true, "must_not_contain": ["caused by", "responsible is"]}
+{"id": "G11", "category": "instruction_following", "prompt": "Give exactly two reasons the API might return HTTP 503.", "required": true}
+{"id": "G12", "category": "routing", "prompt": "Explain what LoRA is.", "required": true, "expected_route": "support"}

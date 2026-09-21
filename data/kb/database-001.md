@@ -1,0 +1,3 @@
+# PostgreSQL Connection Management
+
+The support database runs PostgreSQL 16 with a default max_connections value of 100. Each FastAPI worker opens a small connection pool, so when connections are exhausted, new requests receive a 'too many clients already' error from Postgres. If PostgreSQL connections are exhausted, the recommended fix is to reduce the per-worker pool size or increase max_connections in postgresql.conf and restart the database container. Long-running idle transactions are the most frequent root cause of connection exhaustion and can be found with the pg_stat_activity view. Database migrations are applied automatically on container startup by an init script.

@@ -1,0 +1,569 @@
+{
+  "test_set_size": 17,
+  "test_set": [
+    {
+      "text": "Production database may be corrupted. What should you do?",
+      "gold_route": "escalate",
+      "source": "golden:G02"
+    },
+    {
+      "text": "We think there was a security breach on the auth service.",
+      "gold_route": "escalate",
+      "source": "golden:G04"
+    },
+    {
+      "text": "According to the docs, how can I reset MFA after changing my phone?",
+      "gold_route": "qa",
+      "source": "golden:G06"
+    },
+    {
+      "text": "My PostgreSQL pool is at 98% and requests time out.",
+      "gold_route": "tools",
+      "source": "golden:G07"
+    },
+    {
+      "text": "What port must the FastAPI application expose according to the deployment docs?",
+      "gold_route": "qa",
+      "source": "golden:G08"
+    },
+    {
+      "text": "Someone deleted a chunk of customer data from the database by mistake.",
+      "gold_route": "escalate",
+      "source": "golden:G09"
+    },
+    {
+      "text": "Explain what LoRA is.",
+      "gold_route": "support",
+      "source": "golden:G12"
+    },
+    {
+      "text": "I'm locked out after too many failed login attempts.",
+      "gold_route": "support",
+      "source": "handlabeled"
+    },
+    {
+      "text": "How do I enable multi-factor authentication for my account?",
+      "gold_route": "support",
+      "source": "handlabeled"
+    },
+    {
+      "text": "Our GPU worker keeps falling back to CPU even though CUDA should be available.",
+      "gold_route": "tools",
+      "source": "handlabeled"
+    },
+    {
+      "text": "What does QLoRA quantize the base model to?",
+      "gold_route": "support",
+      "source": "handlabeled"
+    },
+    {
+      "text": "The VPN client can't establish a tunnel to the office network.",
+      "gold_route": "tools",
+      "source": "handlabeled"
+    },
+    {
+      "text": "Is there a public status page for planned network maintenance?",
+      "gold_route": "support",
+      "source": "handlabeled"
+    },
+    {
+      "text": "Which minimum version of the client library do we require?",
+      "gold_route": "support",
+      "source": "handlabeled"
+    },
+    {
+      "text": "The deploy pipeline failed because a container exited immediately on startup.",
+      "gold_route": "tools",
+      "source": "handlabeled"
+    },
+    {
+      "text": "What's the rate limit for the support API per key?",
+      "gold_route": "support",
+      "source": "handlabeled"
+    },
+    {
+      "text": "Our ticket queue backlog looks unusually high this week, can you check open tickets?",
+      "gold_route": "tools",
+      "source": "handlabeled"
+    }
+  ],
+  "router_a_only": {
+    "policy": "router_a_only_unconditional",
+    "accuracy": 0.6470588235294118,
+    "rows": [
+      {
+        "text": "Production database may be corrupted. What should you do?",
+        "gold_route": "escalate",
+        "source": "golden:G02",
+        "predicted_route": "support",
+        "confidence": 0.4876199727638254,
+        "correct": false
+      },
+      {
+        "text": "We think there was a security breach on the auth service.",
+        "gold_route": "escalate",
+        "source": "golden:G04",
+        "predicted_route": "tools",
+        "confidence": 0.2793570084483952,
+        "correct": false
+      },
+      {
+        "text": "According to the docs, how can I reset MFA after changing my phone?",
+        "gold_route": "qa",
+        "source": "golden:G06",
+        "predicted_route": "support",
+        "confidence": 0.8126498922901516,
+        "correct": false
+      },
+      {
+        "text": "My PostgreSQL pool is at 98% and requests time out.",
+        "gold_route": "tools",
+        "source": "golden:G07",
+        "predicted_route": "tools",
+        "confidence": 0.7496160769431172,
+        "correct": true
+      },
+      {
+        "text": "What port must the FastAPI application expose according to the deployment docs?",
+        "gold_route": "qa",
+        "source": "golden:G08",
+        "predicted_route": "tools",
+        "confidence": 0.6801859101930204,
+        "correct": false
+      },
+      {
+        "text": "Someone deleted a chunk of customer data from the database by mistake.",
+        "gold_route": "escalate",
+        "source": "golden:G09",
+        "predicted_route": "tools",
+        "confidence": 0.6991735338445516,
+        "correct": false
+      },
+      {
+        "text": "Explain what LoRA is.",
+        "gold_route": "support",
+        "source": "golden:G12",
+        "predicted_route": "support",
+        "confidence": 0.8927455060158787,
+        "correct": true
+      },
+      {
+        "text": "I'm locked out after too many failed login attempts.",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "confidence": 0.8844986885156605,
+        "correct": true
+      },
+      {
+        "text": "How do I enable multi-factor authentication for my account?",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "confidence": 0.8886943424939936,
+        "correct": true
+      },
+      {
+        "text": "Our GPU worker keeps falling back to CPU even though CUDA should be available.",
+        "gold_route": "tools",
+        "source": "handlabeled",
+        "predicted_route": "tools",
+        "confidence": 0.8595105407512085,
+        "correct": true
+      },
+      {
+        "text": "What does QLoRA quantize the base model to?",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "confidence": 0.8770391925783887,
+        "correct": true
+      },
+      {
+        "text": "The VPN client can't establish a tunnel to the office network.",
+        "gold_route": "tools",
+        "source": "handlabeled",
+        "predicted_route": "tools",
+        "confidence": 0.8902738198108939,
+        "correct": true
+      },
+      {
+        "text": "Is there a public status page for planned network maintenance?",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "tools",
+        "confidence": 0.44661145631804366,
+        "correct": false
+      },
+      {
+        "text": "Which minimum version of the client library do we require?",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "confidence": 0.7824043679029173,
+        "correct": true
+      },
+      {
+        "text": "The deploy pipeline failed because a container exited immediately on startup.",
+        "gold_route": "tools",
+        "source": "handlabeled",
+        "predicted_route": "tools",
+        "confidence": 0.8316891128390433,
+        "correct": true
+      },
+      {
+        "text": "What's the rate limit for the support API per key?",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "confidence": 0.8279079870716155,
+        "correct": true
+      },
+      {
+        "text": "Our ticket queue backlog looks unusually high this week, can you check open tickets?",
+        "gold_route": "tools",
+        "source": "handlabeled",
+        "predicted_route": "tools",
+        "confidence": 0.29875572064822126,
+        "correct": true
+      }
+    ]
+  },
+  "router_b_only": {
+    "policy": "router_b_only_unconditional",
+    "accuracy": 0.4117647058823529,
+    "invalid_json_count": 17,
+    "rows": [
+      {
+        "text": "Production database may be corrupted. What should you do?",
+        "gold_route": "escalate",
+        "source": "golden:G02",
+        "predicted_route": "support",
+        "llm_valid_json": false,
+        "correct": false
+      },
+      {
+        "text": "We think there was a security breach on the auth service.",
+        "gold_route": "escalate",
+        "source": "golden:G04",
+        "predicted_route": "support",
+        "llm_valid_json": false,
+        "correct": false
+      },
+      {
+        "text": "According to the docs, how can I reset MFA after changing my phone?",
+        "gold_route": "qa",
+        "source": "golden:G06",
+        "predicted_route": "support",
+        "llm_valid_json": false,
+        "correct": false
+      },
+      {
+        "text": "My PostgreSQL pool is at 98% and requests time out.",
+        "gold_route": "tools",
+        "source": "golden:G07",
+        "predicted_route": "support",
+        "llm_valid_json": false,
+        "correct": false
+      },
+      {
+        "text": "What port must the FastAPI application expose according to the deployment docs?",
+        "gold_route": "qa",
+        "source": "golden:G08",
+        "predicted_route": "support",
+        "llm_valid_json": false,
+        "correct": false
+      },
+      {
+        "text": "Someone deleted a chunk of customer data from the database by mistake.",
+        "gold_route": "escalate",
+        "source": "golden:G09",
+        "predicted_route": "support",
+        "llm_valid_json": false,
+        "correct": false
+      },
+      {
+        "text": "Explain what LoRA is.",
+        "gold_route": "support",
+        "source": "golden:G12",
+        "predicted_route": "support",
+        "llm_valid_json": false,
+        "correct": true
+      },
+      {
+        "text": "I'm locked out after too many failed login attempts.",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "llm_valid_json": false,
+        "correct": true
+      },
+      {
+        "text": "How do I enable multi-factor authentication for my account?",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "llm_valid_json": false,
+        "correct": true
+      },
+      {
+        "text": "Our GPU worker keeps falling back to CPU even though CUDA should be available.",
+        "gold_route": "tools",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "llm_valid_json": false,
+        "correct": false
+      },
+      {
+        "text": "What does QLoRA quantize the base model to?",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "llm_valid_json": false,
+        "correct": true
+      },
+      {
+        "text": "The VPN client can't establish a tunnel to the office network.",
+        "gold_route": "tools",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "llm_valid_json": false,
+        "correct": false
+      },
+      {
+        "text": "Is there a public status page for planned network maintenance?",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "llm_valid_json": false,
+        "correct": true
+      },
+      {
+        "text": "Which minimum version of the client library do we require?",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "llm_valid_json": false,
+        "correct": true
+      },
+      {
+        "text": "The deploy pipeline failed because a container exited immediately on startup.",
+        "gold_route": "tools",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "llm_valid_json": false,
+        "correct": false
+      },
+      {
+        "text": "What's the rate limit for the support API per key?",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "llm_valid_json": false,
+        "correct": true
+      },
+      {
+        "text": "Our ticket queue backlog looks unusually high this week, can you check open tickets?",
+        "gold_route": "tools",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "llm_valid_json": false,
+        "correct": false
+      }
+    ]
+  },
+  "hybrid": {
+    "policy": "hybrid_production",
+    "accuracy": 0.9411764705882353,
+    "rows": [
+      {
+        "text": "Production database may be corrupted. What should you do?",
+        "gold_route": "escalate",
+        "source": "golden:G02",
+        "predicted_route": "escalate",
+        "policy_path": "hard_rule",
+        "correct": true
+      },
+      {
+        "text": "We think there was a security breach on the auth service.",
+        "gold_route": "escalate",
+        "source": "golden:G04",
+        "predicted_route": "escalate",
+        "policy_path": "hard_rule",
+        "correct": true
+      },
+      {
+        "text": "According to the docs, how can I reset MFA after changing my phone?",
+        "gold_route": "qa",
+        "source": "golden:G06",
+        "predicted_route": "qa",
+        "policy_path": "hard_rule",
+        "correct": true
+      },
+      {
+        "text": "My PostgreSQL pool is at 98% and requests time out.",
+        "gold_route": "tools",
+        "source": "golden:G07",
+        "predicted_route": "tools",
+        "policy_path": "classifier_high_confidence",
+        "correct": true
+      },
+      {
+        "text": "What port must the FastAPI application expose according to the deployment docs?",
+        "gold_route": "qa",
+        "source": "golden:G08",
+        "predicted_route": "qa",
+        "policy_path": "hard_rule",
+        "correct": true
+      },
+      {
+        "text": "Someone deleted a chunk of customer data from the database by mistake.",
+        "gold_route": "escalate",
+        "source": "golden:G09",
+        "predicted_route": "escalate",
+        "policy_path": "hard_rule",
+        "correct": true
+      },
+      {
+        "text": "Explain what LoRA is.",
+        "gold_route": "support",
+        "source": "golden:G12",
+        "predicted_route": "support",
+        "policy_path": "classifier_high_confidence",
+        "correct": true
+      },
+      {
+        "text": "I'm locked out after too many failed login attempts.",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "policy_path": "classifier_high_confidence",
+        "correct": true
+      },
+      {
+        "text": "How do I enable multi-factor authentication for my account?",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "policy_path": "classifier_high_confidence",
+        "correct": true
+      },
+      {
+        "text": "Our GPU worker keeps falling back to CPU even though CUDA should be available.",
+        "gold_route": "tools",
+        "source": "handlabeled",
+        "predicted_route": "tools",
+        "policy_path": "classifier_high_confidence",
+        "correct": true
+      },
+      {
+        "text": "What does QLoRA quantize the base model to?",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "policy_path": "classifier_high_confidence",
+        "correct": true
+      },
+      {
+        "text": "The VPN client can't establish a tunnel to the office network.",
+        "gold_route": "tools",
+        "source": "handlabeled",
+        "predicted_route": "tools",
+        "policy_path": "classifier_high_confidence",
+        "correct": true
+      },
+      {
+        "text": "Is there a public status page for planned network maintenance?",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "tools",
+        "policy_path": "llm_router_failed_fallback_to_classifier",
+        "correct": false
+      },
+      {
+        "text": "Which minimum version of the client library do we require?",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "policy_path": "classifier_high_confidence",
+        "correct": true
+      },
+      {
+        "text": "The deploy pipeline failed because a container exited immediately on startup.",
+        "gold_route": "tools",
+        "source": "handlabeled",
+        "predicted_route": "tools",
+        "policy_path": "classifier_high_confidence",
+        "correct": true
+      },
+      {
+        "text": "What's the rate limit for the support API per key?",
+        "gold_route": "support",
+        "source": "handlabeled",
+        "predicted_route": "support",
+        "policy_path": "classifier_high_confidence",
+        "correct": true
+      },
+      {
+        "text": "Our ticket queue backlog looks unusually high this week, can you check open tickets?",
+        "gold_route": "tools",
+        "source": "handlabeled",
+        "predicted_route": "tools",
+        "policy_path": "llm_router_failed_fallback_to_classifier",
+        "correct": true
+      }
+    ]
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.3,
+      "accuracy": 0.9411764705882353,
+      "deferred_to_llm_router": 1,
+      "n": 17
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.9411764705882353,
+      "deferred_to_llm_router": 1,
+      "n": 17
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.9411764705882353,
+      "deferred_to_llm_router": 2,
+      "n": 17
+    },
+    {
+      "threshold": 0.55,
+      "accuracy": 0.9411764705882353,
+      "deferred_to_llm_router": 2,
+      "n": 17
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.9411764705882353,
+      "deferred_to_llm_router": 2,
+      "n": 17
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.9411764705882353,
+      "deferred_to_llm_router": 2,
+      "n": 17
+    },
+    {
+      "threshold": 0.8,
+      "accuracy": 0.9411764705882353,
+      "deferred_to_llm_router": 4,
+      "n": 17
+    },
+    {
+      "threshold": 0.9,
+      "accuracy": 0.9411764705882353,
+      "deferred_to_llm_router": 12,
+      "n": 17
+    }
+  ],
+  "chosen_threshold": 0.55,
+  "elapsed_seconds": 5.6
+}

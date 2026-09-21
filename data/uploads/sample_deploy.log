@@ -1,0 +1,5 @@
+2026-09-18 10:00:01 INFO  support-agent starting up
+2026-09-18 10:00:02 ERROR support-agent failed to connect to database: connection refused
+2026-09-18 10:00:03 WARNING retrying database connection (1/3)
+2026-09-18 10:00:05 INFO  database connection established
+2026-09-18 10:00:06 INFO  support-agent listening on port 8000

@@ -1,0 +1,62 @@
+services:
+  support-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: support-agent
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-local-demo-key}
+      OPENAI_MODEL_ID: ${OPENAI_MODEL_ID:-tuwaiq-tech-support-agent}
+      CLASSIFIER_CONFIDENCE_THRESHOLD: ${CLASSIFIER_CONFIDENCE_THRESHOLD:-0.55}
+      MODEL_A_NAME: ${MODEL_A_NAME:-distilbert-base-uncased}
+      MODEL_B_NAME: ${MODEL_B_NAME:-distilbert-base-uncased}
+      MODEL_C_NAME: ${MODEL_C_NAME:-HuggingFaceTB/SmolLM2-135M-Instruct}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      LANGFUSE_HOST: ${LANGFUSE_HOST:-https://cloud.langfuse.com}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  postgres:
+    image: postgres:16
+    container_name: support-agent-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-support_agent}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-support_agent}
+      POSTGRES_DB: ${POSTGRES_DB:-support_agent}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-support_agent}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: support-agent-open-webui
+    restart: unless-stopped
+    ports:
+      - "3000:8080"
+    environment:
+      OPENAI_API_BASE_URL: http://support-agent:8000/v1
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-local-demo-key}
+      WEBUI_AUTH: "false"
+    volumes:
+      - ./openwebui_data:/app/backend/data
+    depends_on:
+      - support-agent
+
+volumes:
+  postgres_data:

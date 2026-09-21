@@ -1,0 +1,3 @@
+# Deployment with Docker and Dokploy
+
+The support-agent service is packaged as a Docker image built from python:3.11-slim and must expose port 8000 for the FastAPI application. In docker-compose.yml, the service depends on a postgres:16 container and an Open WebUI container. When a container exits immediately after startup, the most common cause is a missing environment variable in the .env file, which crashes the app during configuration loading. Dokploy deploys the stack from a Git repository as a Docker Compose application and requires environment variables to be set in the Dokploy dashboard rather than committed to the repository. After deployment, the /health endpoint must return HTTP 200 before Open WebUI is pointed at the service.

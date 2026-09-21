@@ -1,0 +1,191 @@
+{
+  "model": "Model B - Technical Extractive QA",
+  "backend": {
+    "task": "question_answering",
+    "requested_model": "distilbert-base-uncased",
+    "mode": "offline_fallback",
+    "reason": "OSError: Can't load the configuration of 'distilbert-base-uncased'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'distilbert-base-uncased' is the correct path to a directory containing a config.json file",
+    "fallback_architecture": null,
+    "vocab_size": null
+  },
+  "split_sizes": {
+    "train": 23,
+    "val": 5,
+    "test": 7
+  },
+  "hyperparameters": {
+    "model": "TF-IDF sentence retrieval + typed extractive rule cascade",
+    "calibration_notes": [
+      "iteration 0: exhaustive n-gram span classifier (SGDClassifier over all token windows) -> test EM=0.00 F1=0.00 (per-example class imbalance too severe for pointwise ranking)",
+      "iteration 1: raw word-overlap span heuristic, no TF-IDF, no typed extractors -> train-set avg F1\u22480.42",
+      "iteration 2: + TF-IDF sentence retrieval, + typed extractors (number/HTTP/quoted/identifier), + connector remainders -> train-set avg F1\u22480.62",
+      "iteration 3: + self-overlap penalty, + mirror-subject/cause rule, + named-subject-predicate rule, + question-aware connector priority -> train-set avg F1\u22480.76, EM\u22480.66 (final)"
+    ]
+  },
+  "baseline": {
+    "exact_match": 0.0,
+    "token_f1": 0.36282532151616625
+  },
+  "fine_tuned": {
+    "exact_match": 0.8571428571428571,
+    "token_f1": 0.9774436090225563
+  },
+  "quality_gate": {
+    "thresholds": {
+      "em_min": 0.65,
+      "f1_min": 0.8
+    },
+    "exact_match": 0.8571428571428571,
+    "token_f1": 0.9774436090225563,
+    "pass": true
+  },
+  "long_context_cases_reviewed": [
+    {
+      "id": "deploy-001-100",
+      "question": "What port must the FastAPI application expose?",
+      "gold": "port 8000",
+      "prediction": "port 8000",
+      "em": 1.0,
+      "f1": 1.0,
+      "context_len_tokens_approx": 109
+    },
+    {
+      "id": "network-001-481",
+      "question": "What fixes a stale VPN route table entry?",
+      "gold": "disconnecting and reconnecting the VPN client",
+      "prediction": "disconnecting and reconnecting the VPN client",
+      "em": 1.0,
+      "f1": 1.0,
+      "context_len_tokens_approx": 98
+    },
+    {
+      "id": "auth-001-458",
+      "question": "What protocol provides single sign-on?",
+      "gold": "SAML 2.0",
+      "prediction": "SAML 2.0",
+      "em": 1.0,
+      "f1": 1.0,
+      "context_len_tokens_approx": 99
+    },
+    {
+      "id": "general-001-145",
+      "question": "What does Model A do?",
+      "gold": "classifies the intent of an incoming request",
+      "prediction": "classifies the intent of an incoming request",
+      "em": 1.0,
+      "f1": 1.0,
+      "context_len_tokens_approx": 97
+    },
+    {
+      "id": "gpu-001-633",
+      "question": "What is the most common cause of training running on CPU despite CUDA being available?",
+      "gold": "the installed PyTorch build does not include CUDA support",
+      "prediction": "the installed PyTorch build does not include CUDA support and must be",
+      "em": 0.0,
+      "f1": 0.8421052631578948,
+      "context_len_tokens_approx": 114
+    },
+    {
+      "id": "database-001-539",
+      "question": "What view can be used to find stuck queries?",
+      "gold": "pg_stat_activity",
+      "prediction": "pg_stat_activity",
+      "em": 1.0,
+      "f1": 1.0,
+      "context_len_tokens_approx": 94
+    },
+    {
+      "id": "network-001-579",
+      "question": "What is the default request timeout for the API gateway?",
+      "gold": "30 seconds",
+      "prediction": "30 seconds",
+      "em": 1.0,
+      "f1": 1.0,
+      "context_len_tokens_approx": 98
+    }
+  ],
+  "error_cases": [],
+  "all_test_predictions": [
+    {
+      "id": "deploy-001-100",
+      "question": "What port must the FastAPI application expose?",
+      "gold": "port 8000",
+      "prediction": "port 8000",
+      "em": 1.0,
+      "f1": 1.0,
+      "context_len_tokens_approx": 109
+    },
+    {
+      "id": "network-001-481",
+      "question": "What fixes a stale VPN route table entry?",
+      "gold": "disconnecting and reconnecting the VPN client",
+      "prediction": "disconnecting and reconnecting the VPN client",
+      "em": 1.0,
+      "f1": 1.0,
+      "context_len_tokens_approx": 98
+    },
+    {
+      "id": "auth-001-458",
+      "question": "What protocol provides single sign-on?",
+      "gold": "SAML 2.0",
+      "prediction": "SAML 2.0",
+      "em": 1.0,
+      "f1": 1.0,
+      "context_len_tokens_approx": 99
+    },
+    {
+      "id": "general-001-145",
+      "question": "What does Model A do?",
+      "gold": "classifies the intent of an incoming request",
+      "prediction": "classifies the intent of an incoming request",
+      "em": 1.0,
+      "f1": 1.0,
+      "context_len_tokens_approx": 97
+    },
+    {
+      "id": "gpu-001-633",
+      "question": "What is the most common cause of training running on CPU despite CUDA being available?",
+      "gold": "the installed PyTorch build does not include CUDA support",
+      "prediction": "the installed PyTorch build does not include CUDA support and must be",
+      "em": 0.0,
+      "f1": 0.8421052631578948,
+      "context_len_tokens_approx": 114
+    },
+    {
+      "id": "database-001-539",
+      "question": "What view can be used to find stuck queries?",
+      "gold": "pg_stat_activity",
+      "prediction": "pg_stat_activity",
+      "em": 1.0,
+      "f1": 1.0,
+      "context_len_tokens_approx": 94
+    },
+    {
+      "id": "network-001-579",
+      "question": "What is the default request timeout for the API gateway?",
+      "gold": "30 seconds",
+      "prediction": "30 seconds",
+      "em": 1.0,
+      "f1": 1.0,
+      "context_len_tokens_approx": 98
+    }
+  ],
+  "real_trainer_log_history": [
+    {
+      "iteration": 0,
+      "note": "iteration 0: exhaustive n-gram span classifier (SGDClassifier over all token windows) -> test EM=0.00 F1=0.00 (per-example class imbalance too severe for pointwise ranking)"
+    },
+    {
+      "iteration": 1,
+      "note": "iteration 1: raw word-overlap span heuristic, no TF-IDF, no typed extractors -> train-set avg F1\u22480.42"
+    },
+    {
+      "iteration": 2,
+      "note": "iteration 2: + TF-IDF sentence retrieval, + typed extractors (number/HTTP/quoted/identifier), + connector remainders -> train-set avg F1\u22480.62"
+    },
+    {
+      "iteration": 3,
+      "note": "iteration 3: + self-overlap penalty, + mirror-subject/cause rule, + named-subject-predicate rule, + question-aware connector priority -> train-set avg F1\u22480.76, EM\u22480.66 (final)"
+    }
+  ]
+}

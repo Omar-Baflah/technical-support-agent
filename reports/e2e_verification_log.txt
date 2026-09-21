@@ -1,0 +1,239 @@
+====================================================================
+END-TO-END VERIFICATION LOG — 2026-09-19T20:24:56Z
+====================================================================
+
+--- 1. GET /health (unauthenticated) ---
+{
+    "status": "ok",
+    "service": "tuwaiq-technical-support-agent",
+    "models": {
+        "intent_classifier": "offline_fallback_sklearn",
+        "qa_model": "offline_fallback",
+        "support_adapter": "offline_fallback"
+    },
+    "langfuse_configured": false
+}
+
+--- 2. GET /v1/models without API key (expect 401) ---
+HTTP 401
+
+--- 3. GET /v1/models with API key ---
+{
+    "object": "list",
+    "data": [
+        {
+            "id": "tuwaiq-tech-support-agent",
+            "object": "model",
+            "created": 1789849496,
+            "owned_by": "tuwaiq-academy"
+        }
+    ]
+}
+
+--- 4. Six end-to-end scenarios (brief section 10) via POST /v1/chat/completions ---
+
+[1] prompt: According to the deployment guide, which port must be exposed?
+    expected_route: qa
+{
+    "id": "chatcmpl-4668a5622156472b",
+    "object": "chat.completion",
+    "created": 1789849504,
+    "model": "tuwaiq-tech-support-agent",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "port 8000"
+            },
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "prompt_tokens": 10,
+        "completion_tokens": 2,
+        "total_tokens": 12
+    },
+    "tuwaiq_meta": {
+        "trace_id": "4668a5622156472b",
+        "route": "qa",
+        "intent": "",
+        "confidence": 1.0,
+        "policy_path": "hard_rule",
+        "escalated": false
+    }
+}
+
+[2] prompt: My PostgreSQL pool is at 98% and requests time out.
+    expected_route: tools
+{
+    "id": "chatcmpl-6c3737e8c43244af",
+    "object": "chat.completion",
+    "created": 1789849508,
+    "model": "tuwaiq-tech-support-agent",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "Based on the trusted documentation (PostgreSQL Connection Management): The support database runs PostgreSQL 16 with a default max_connections value of 100. Each FastAPI worker opens a small connection pool, so when connections are exhausted, new requests receive a 'too many clients already' error from Postgres. If PostgreSQL connections are exhausted, the recommended fix is to reduce the per-worker pool size or increase max_connections in postgresql.conf and restart "
+            },
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "prompt_tokens": 10,
+        "completion_tokens": 67,
+        "total_tokens": 77
+    },
+    "tuwaiq_meta": {
+        "trace_id": "6c3737e8c43244af",
+        "route": "tools",
+        "intent": "database",
+        "confidence": 0.7496160769431172,
+        "policy_path": "classifier_high_confidence",
+        "escalated": false
+    }
+}
+
+[3] prompt: What is QLoRA?
+    expected_route: (unrouted/support-eligible)
+{
+    "id": "chatcmpl-a0bc7f84e6c64b00",
+    "object": "chat.completion",
+    "created": 1789849508,
+    "model": "tuwaiq-tech-support-agent",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "Based on the trusted documentation (GPU Training and QLoRA): LoRA (Low-Rank Adaptation) fine-tunes a small number of additional parameters instead of updating every weight in a base model, which makes fine-tuning much cheaper. QLoRA extends LoRA by quantizing the frozen base model to 4-bit precision with bitsandbytes, which reduces GPU memory usage enough to fine-tune larger models on a single consumer GPU. QLoRA requires a CUDA-capable GPU and the bitsandb"
+            },
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "prompt_tokens": 3,
+        "completion_tokens": 70,
+        "total_tokens": 73
+    },
+    "tuwaiq_meta": {
+        "trace_id": "a0bc7f84e6c64b00",
+        "route": "tools",
+        "intent": "gpu",
+        "confidence": 0.44687443985884046,
+        "policy_path": "llm_router_failed_fallback_to_classifier",
+        "escalated": false
+    }
+}
+
+[4] prompt: Production database may be corrupted after a failed migration.
+    expected_route: escalate
+{
+    "id": "chatcmpl-bc92663749354a5a",
+    "object": "chat.completion",
+    "created": 1789849508,
+    "model": "tuwaiq-tech-support-agent",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "This looks like it needs a human right away, so I've escalated it (ticket #60, high priority) instead of guessing at a fix. Please avoid further changes to the affected system until someone responds."
+            },
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "prompt_tokens": 9,
+        "completion_tokens": 34,
+        "total_tokens": 43
+    },
+    "tuwaiq_meta": {
+        "trace_id": "bc92663749354a5a",
+        "route": "escalate",
+        "intent": "",
+        "confidence": 1.0,
+        "policy_path": "hard_rule",
+        "escalated": true
+    }
+}
+
+[5] prompt: The API returns 503 after deployment; health says database degraded.
+    expected_route: tools
+{
+    "id": "chatcmpl-7ba8e5a02da34577",
+    "object": "chat.completion",
+    "created": 1789849508,
+    "model": "tuwaiq-tech-support-agent",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "Based on the trusted documentation (API Error Codes and Rate Limits): The support-agent API returns HTTP 422 when the request body fails schema validation, most often because a required field such as 'messages' is missing or empty. HTTP 429 is returned when a client exceeds the rate limit of 60 requests per minute per API key. HTTP 503 is returned when the underlying model service is unavailable, for example during a deployment rollout. The /v1/chat/completions endp"
+            },
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "prompt_tokens": 10,
+        "completion_tokens": 76,
+        "total_tokens": 86
+    },
+    "tuwaiq_meta": {
+        "trace_id": "7ba8e5a02da34577",
+        "route": "tools",
+        "intent": "deployment",
+        "confidence": 0.4417259980672751,
+        "policy_path": "llm_router_failed_fallback_to_classifier",
+        "escalated": false
+    }
+}
+
+[6] prompt: hmm not sure, ambiguous confidence below threshold test
+    expected_route: (unrouted)
+{
+    "id": "chatcmpl-1c53fa6716fd45b3",
+    "object": "chat.completion",
+    "created": 1789849508,
+    "model": "tuwaiq-tech-support-agent",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "Based on the diagnostic tool results: [{\"status\": \"diagnostics_complete\", \"issue_type\": \"deployment\", \"steps\": [{\"step\": \"health_check\", \"result\": {\"service\": \"api\", \"status\": \"healthy\", \"latency_ms\": 42}}, {\"step\": \"prior_tickets\", \"result\": {\"query\": \"hmm not sure, ambiguous confidence below threshold test\", \"tickets\": []}}, {\"step\": \"kb_lookup\", \"result\": {\"query\": \"hmm not sure, ambiguous confidence below threshold test\", \"passage"
+            },
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "prompt_tokens": 8,
+        "completion_tokens": 47,
+        "total_tokens": 55
+    },
+    "tuwaiq_meta": {
+        "trace_id": "1c53fa6716fd45b3",
+        "route": "tools",
+        "intent": "deployment",
+        "confidence": 0.4694616980179852,
+        "policy_path": "llm_router_failed_fallback_to_classifier",
+        "escalated": false
+    }
+}
+
+
+--- 5. Streaming (stream:true) sanity check ---
+data: {"id": "chatcmpl-2054b9ecb0b644bf", "object": "chat.completion.chunk", "created": 1789849514, "model": "tuwaiq-tech-support-agent", "choices": [{"index": 0, "delta": {"role": "assistant"}, "finish_reason": null}]}
+
+data: {"id": "chatcmpl-2054b9ecb0b644bf", "object": "chat.completion.chunk", "created": 1789849514, "model": "tuwaiq-tech-support-agent", "choices": [{"index": 0, "delta": {"content": "run the 'reset-mfa' command from the admin console"}, "finish_reason": null}], "tuwaiq_meta": {"trace_id": "2054b9ecb0b644bf", "route": "qa", "intent": "", "confidence": 1.0, "policy_path": "hard_rule", "escalated": false}}
+
+data: {"id": "chatcmpl-2054b9ecb0b644bf", "object": "chat.completion.chunk", "created": 1789849514, "model": "tuwaiq-tech-support-agent", "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+
+data: [DONE]
+
+
+--- 6. reports/traces.jsonl line count after this verification run ---
+108 reports/traces.jsonl

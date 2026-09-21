@@ -1,0 +1,3 @@
+# Network and VPN Connectivity
+
+Office VPN clients use split-tunneling, so only traffic destined for internal subnets 10.0.0.0/8 and 172.16.0.0/12 is routed through the VPN tunnel; all other traffic uses the local internet connection directly. The API gateway listens on port 8000 and is reachable from the VPN but is blocked from the public internet by the corporate firewall. If API calls time out only when connected to the office VPN, the most common cause is a stale VPN route table entry, which is fixed by disconnecting and reconnecting the VPN client. The default request timeout for the API gateway is 30 seconds.

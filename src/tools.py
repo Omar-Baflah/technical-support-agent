@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import ast
 import json
+import operator
 import re
 import sqlite3
 from pathlib import Path
@@ -9,6 +11,7 @@ from typing import Optional
 from langchain_core.tools import tool
 
 import config
+from mock_db import ensure_mock_db
 
 _UPLOADS_DIR = config.DATA_DIR / "uploads"
 _UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
@@ -58,24 +61,42 @@ _kb_index = _TfidfIndex(config.KB_INDEX_PATH)
 
 @tool
 def knowledge_base_search(query: str) -> dict:
+    """Search the internal support knowledge base and return the top matching passages."""
     passages = _kb_index.search(query, top_k=3)
     return {"query": query, "passages": passages, "found": len(passages) > 0}
 
 
 @tool
 def documentation_search(query: str) -> dict:
+    """Search product documentation for passages relevant to the query."""
     passages = _kb_index.search(query, top_k=3)
     return {"query": query, "results": passages, "found": len(passages) > 0}
 
 
-def _connect():
-    con = sqlite3.connect(config.MOCK_DB_PATH)
+def _connect(read_only: bool = False):
+    ensure_mock_db(config.MOCK_DB_PATH)
+    if read_only:
+        con = sqlite3.connect(f"{config.MOCK_DB_PATH.resolve().as_uri()}?mode=ro", uri=True)
+    else:
+        con = sqlite3.connect(config.MOCK_DB_PATH)
     con.row_factory = sqlite3.Row
     return con
 
 
+def _select_only_authorizer(action, arg1, arg2, db_name, trigger):
+    """SQLite authorizer: allow SELECT, reads of allowlisted tables, and plain functions."""
+    if action == sqlite3.SQLITE_SELECT:
+        return sqlite3.SQLITE_OK
+    if action == sqlite3.SQLITE_READ:
+        return sqlite3.SQLITE_OK if arg1 in config.SQL_ALLOWED_TABLES else sqlite3.SQLITE_DENY
+    if action == sqlite3.SQLITE_FUNCTION:
+        return sqlite3.SQLITE_OK
+    return sqlite3.SQLITE_DENY
+
+
 @tool
 def ticket_search(query: str) -> dict:
+    """Find up to five past support tickets whose title or description contains the query."""
     con = _connect()
     rows = con.execute(
         "SELECT id, title, description, priority, status, resolution FROM tickets "
@@ -88,6 +109,7 @@ def ticket_search(query: str) -> dict:
 
 @tool
 def ticket_create(title: str, description: str, priority: str = "medium") -> dict:
+    """Open a new support ticket. Priority is one of low, medium, high or critical."""
     priority = priority if priority in {"low", "medium", "high", "critical"} else "medium"
     con = _connect()
     cur = con.execute(
@@ -111,11 +133,13 @@ _HEALTH_REGISTRY = {
 
 @tool
 def system_health_check(service: str) -> dict:
+    """Return the current health status of a named service."""
     return {"service": service, **_HEALTH_REGISTRY.get(service, {"status": "unknown"})}
 
 
 @tool
 def log_analyzer(log_text: str) -> dict:
+    """Extract error and warning lines from pasted log text."""
     lines = log_text.splitlines()
     errors = [x for x in lines if re.search(r"\b(ERROR|FATAL|EXCEPTION)\b", x, re.I)]
     warnings = [x for x in lines if re.search(r"\bWARN(ING)?\b", x, re.I)]
@@ -128,6 +152,7 @@ _PACKAGES = json.loads(config.PACKAGES_PATH.read_text()) if config.PACKAGES_PATH
 
 @tool
 def package_lookup(package_name: str, version: str = "") -> dict:
+    """Look up a package's supported minimum version and check a given version against it."""
     info = _PACKAGES.get(package_name.lower())
     if not info:
         return {"package": package_name, "found": False}
@@ -143,35 +168,68 @@ def package_lookup(package_name: str, version: str = "") -> dict:
 
 @tool
 def sql_query(query: str) -> dict:
+    """Run a single read-only SELECT statement against the tickets table."""
+    # The string checks give friendly errors; the read-only connection and the
+    # authorizer are what actually enforce "SELECT on allowlisted tables only".
     normalized = query.strip().lower()
     if not normalized.startswith(config.SQL_ALLOWED_STATEMENT_PREFIXES):
         return {"ok": False, "error": "Only read-only SELECT statements are permitted."}
-    if not any(table in normalized for table in config.SQL_ALLOWED_TABLES):
-        return {"ok": False, "error": f"Query must reference an allowlisted table: {config.SQL_ALLOWED_TABLES}"}
     if ";" in normalized.rstrip(";"):
         return {"ok": False, "error": "Multiple statements are not permitted."}
+    con = _connect(read_only=True)
     try:
-        con = _connect()
-        rows = con.execute(query).fetchall()
-        con.close()
+        con.set_authorizer(_select_only_authorizer)
+        rows = con.execute(query).fetchmany(200)
         return {"ok": True, "rows": [dict(r) for r in rows]}
-    except Exception as exc:
+    except sqlite3.DatabaseError as exc:
+        if "not authorized" in str(exc):
+            return {"ok": False, "error": f"Query may only read these tables: {sorted(config.SQL_ALLOWED_TABLES)}"}
         return {"ok": False, "error": str(exc)}
+    finally:
+        con.close()
 
 
 @tool
 def calculator(expression: str) -> dict:
-    allowed = set("0123456789.+-*/()% ")
-    if not set(expression) <= allowed:
-        return {"ok": False, "error": "Unsupported characters"}
+    """Evaluate a basic arithmetic expression (+, -, *, /, %, **, parentheses)."""
+    if len(expression) > 200:
+        return {"ok": False, "error": "Expression too long"}
     try:
-        return {"ok": True, "result": eval(expression, {"__builtins__": {}}, {})}
-    except Exception as exc:
-        return {"ok": False, "error": str(exc)}
+        tree = ast.parse(expression, mode="eval")
+        return {"ok": True, "result": _eval_arithmetic(tree.body)}
+    except (SyntaxError, ValueError, ZeroDivisionError, OverflowError) as exc:
+        return {"ok": False, "error": str(exc) or type(exc).__name__}
+
+
+_BIN_OPS = {
+    ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
+    ast.Div: operator.truediv, ast.Mod: operator.mod, ast.Pow: operator.pow,
+}
+_UNARY_OPS = {ast.UAdd: operator.pos, ast.USub: operator.neg}
+_MAX_EXPONENT = 100
+_MAX_MAGNITUDE = 1e100
+
+
+def _eval_arithmetic(node):
+    """Walk a parsed expression, allowing only numbers and arithmetic operators."""
+    if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+        return node.value
+    if isinstance(node, ast.UnaryOp) and type(node.op) in _UNARY_OPS:
+        return _UNARY_OPS[type(node.op)](_eval_arithmetic(node.operand))
+    if isinstance(node, ast.BinOp) and type(node.op) in _BIN_OPS:
+        left, right = _eval_arithmetic(node.left), _eval_arithmetic(node.right)
+        if isinstance(node.op, ast.Pow) and abs(right) > _MAX_EXPONENT:
+            raise ValueError(f"Exponent larger than {_MAX_EXPONENT} is not allowed")
+        result = _BIN_OPS[type(node.op)](left, right)
+        if abs(result) > _MAX_MAGNITUDE:
+            raise ValueError("Result is too large")
+        return result
+    raise ValueError("Unsupported expression")
 
 
 @tool
 def file_search(query: str, path: str = "data/uploads") -> dict:
+    """Search text files in the uploads directory for a substring."""
     base = config.ROOT_DIR / path
     try:
         base_resolved = base.resolve()
@@ -198,6 +256,7 @@ def file_search(query: str, path: str = "data/uploads") -> dict:
 
 @tool
 def web_search(query: str) -> dict:
+    """Web search placeholder; no external provider is configured, so it returns no results."""
     return {
         "query": query,
         "provider": "mock",
@@ -209,6 +268,7 @@ def web_search(query: str) -> dict:
 
 @tool
 def escalate_to_human(reason: str, evidence: str) -> dict:
+    """Escalate to a human engineer by opening a high-priority ticket with the evidence."""
     ticket = ticket_create.invoke({
         "title": f"ESCALATION: {reason}",
         "description": evidence,
@@ -219,6 +279,7 @@ def escalate_to_human(reason: str, evidence: str) -> dict:
 
 @tool
 def diagnostic_runbook(issue_type: str, service: str, symptom: str) -> dict:
+    """Run the standard diagnostic sequence: health check, prior tickets, then knowledge base lookup."""
     steps = []
     health = system_health_check.invoke({"service": service})
     steps.append({"step": "health_check", "result": health})

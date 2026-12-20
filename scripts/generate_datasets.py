@@ -19,7 +19,7 @@ Run: python3 scripts/generate_datasets.py
 """
 import json
 import random
-import sqlite3
+import sys
 import csv
 from pathlib import Path
 
@@ -811,44 +811,10 @@ packages = {
 (DATA / "packages.json").write_text(json.dumps(packages, indent=2), encoding="utf-8")
 print("wrote data/packages.json")
 
-db_path = DATA / "mock_support.db"
-if db_path.exists():
-    db_path.unlink()
-con = sqlite3.connect(db_path)
-con.execute(
-    """
-    CREATE TABLE tickets (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        title TEXT NOT NULL,
-        description TEXT NOT NULL,
-        priority TEXT NOT NULL DEFAULT 'medium',
-        status TEXT NOT NULL DEFAULT 'open',
-        resolution TEXT
-    )
-    """
-)
-seed_tickets = [
-    ("Docker container exits after startup", "Container crashed on boot, missing .env variable",
-     "high", "resolved", "Added missing DATABASE_URL to .env; redeployed successfully."),
-    ("PostgreSQL connections exhausted", "App reported too many clients already",
-     "high", "resolved", "Killed idle-in-transaction sessions and lowered pool size to 5 per worker."),
-    ("API returns 503 after deployment", "Chat endpoint unavailable for ~2 minutes post-deploy",
-     "medium", "resolved", "Root cause: health check ran before DB container was ready; added startup delay."),
-    ("VPN causes API timeouts", "Requests time out only when connected to office VPN",
-     "medium", "resolved", "Stale VPN route table; disconnect/reconnect fixed it."),
-    ("MFA reset request", "User lost phone, needs MFA reset", "medium", "resolved",
-     "Admin ran reset-mfa command; new QR code issued."),
-    ("CUDA not detected during training", "GPU idle while training runs on CPU", "low", "resolved",
-     "torch was installed without CUDA support; reinstalled with correct wheel."),
-    ("Suspicious login attempts on admin console", "Multiple failed logins from unknown IP",
-     "critical", "escalated", None),
-]
-con.executemany(
-    "INSERT INTO tickets (title, description, priority, status, resolution) VALUES (?, ?, ?, ?, ?)",
-    seed_tickets,
-)
-con.commit()
-con.close()
-print(f"wrote data/mock_support.db with {len(seed_tickets)} seed tickets")
+sys.path.insert(0, str(ROOT / "src"))
+from mock_db import SEED_TICKETS, create_mock_db  # noqa: E402
+
+create_mock_db(DATA / "mock_support.db")
+print(f"wrote data/mock_support.db with {len(SEED_TICKETS)} seed tickets")
 
 print("\nDataset generation complete.")

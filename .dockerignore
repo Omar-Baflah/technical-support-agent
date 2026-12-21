@@ -8,3 +8,7 @@ __pycache__/
 openwebui_data/
 models/*_ckpts/
 models/qa_model_ckpts/
+data/mock_support.db
+reports/traces.jsonl
+.claude/
+.venv/

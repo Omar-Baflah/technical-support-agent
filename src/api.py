@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hmac
 import json
 import time
 import uuid
@@ -24,7 +25,7 @@ _security = HTTPBearer(auto_error=False)
 
 
 def require_api_key(creds: HTTPAuthorizationCredentials = Depends(_security)) -> None:
-    if creds is None or creds.credentials != config.API_KEY:
+    if creds is None or not hmac.compare_digest(creds.credentials.encode(), config.API_KEY.encode()):
         raise HTTPException(status_code=401, detail="Invalid or missing API key.")
 
 

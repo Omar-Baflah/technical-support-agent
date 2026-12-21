@@ -1,227 +1,140 @@
-# Tuwaiq Multi-Model Agentic Technical Support System
+<div align="center">
 
-A multi-model agentic support system built for the Tuwaiq Academy weekend
-challenge: three fine-tuned models (intent classifier, extractive QA,
-instruction-tuned support specialist), two routers combined into a hybrid
-policy, a LangGraph orchestrator, a 13-tool domain layer, Langfuse-compatible
-observability, an OpenAI-compatible FastAPI endpoint, and a Docker/Dokploy +
-Open WebUI deployment.
+# Technical Support Agent
 
-**Start here:** [`DESIGN_DECISIONS.md`](./DESIGN_DECISIONS.md) is the real
-deliverable for the 9 graded design decisions (TODOs 1-9) — dataset
-creation, the confidence threshold (backed by a real sweep), LLM-router JSON
-validation, the one fully-implemented tool, the hybrid routing condition,
-and the two regression tests found through real error analysis, with real
-baseline-vs-fine-tuned numbers throughout (no fabricated logs). This README
-covers architecture and how to run it.
+*A LangGraph agent that routes IT support questions to QA, tools, a support model or a human, behind an OpenAI-compatible API.*
 
-## Important: this build ran with no internet access
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1.2-1C3C3C)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.141-009688?logo=fastapi&logoColor=white)
 
-This project was built and verified in a sandbox whose network egress
-allowlist does not include huggingface.co (or the Langfuse ingestion host).
-Every model here therefore trained on an **offline fallback** backend — a
-from-scratch architecture of the correct family, paired with a small
-tokenizer trained on this project's own corpus — instead of the real
-`distilbert-base-uncased` / `HuggingFaceTB/SmolLM2-135M-Instruct` checkpoints
-the brief specifies. This is disclosed everywhere it matters (every
-`reports/model_*_report.json` has a `"backend"` field recording this, and
-`models/*/backend.json` next to every saved model), not hidden. **The code
-always tries the real checkpoints first and only falls back on failure**
-(`src/model_backend.py`) — run this on a host with normal internet access
-and it uses the real pretrained checkpoints unchanged. See
-`DESIGN_DECISIONS.md`, "Network-access limitation," for the full story,
-including two entirely different modeling approaches that were tried and
-measured as failures before arriving at the ones actually used.
+[Overview](#overview) · [Features](#features) · [Getting started](#getting-started) · [Usage](#usage) · [Results](#results) · [Limitations](#limitations)
+
+</div>
+
+## Overview
+
+Support questions need different kinds of answers. Some can be answered from documentation, some need a live check (service health, ticket history, logs), and some must go straight to a human. This agent classifies each message, sends it down the right path, and returns the answer through an OpenAI-compatible endpoint, so it plugs into Open WebUI or any OpenAI client without changes on the client side.
+
+I built it for the Tuwaiq Academy weekend challenge. [`DESIGN_DECISIONS.md`](DESIGN_DECISIONS.md) is the original write-up of the nine design questions the challenge asked for.
+
+## Features
+
+- **Hybrid routing:** rules and an intent classifier decide first. A model-based router with strict JSON validation runs only when the classifier is not confident.
+- **13 tools:** knowledge-base and documentation search, ticket search and creation, read-only SQL, service health, log analysis, package version checks, file search, escalation and a diagnostic runbook.
+- **Grounded QA:** extractive answers over a local knowledge base.
+- **Escalation path:** safety-critical messages (data loss, security incidents) open a high-priority ticket for a human.
+- **OpenAI-compatible API:** `/v1/models` and `/v1/chat/completions` (streaming and non-streaming), protected by a bearer key.
+- **Tracing:** per-node timing, tool calls and routing decisions for every request. Traces go to Langfuse when it is configured, otherwise to a local JSONL file.
 
 ## Architecture
 
-```
-                         ┌─────────────────────┐
-   user message  ───────▶│   route (hybrid)     │
-                         │  Router A + Router B │
-                         └──────────┬───────────┘
-                                    │
-              ┌─────────────┬──────┴───────┬──────────────┐
-              ▼             ▼              ▼              ▼
-           ┌────┐       ┌───────┐     ┌─────────┐    ┌──────────┐
-           │ qa │       │ tools │     │ support │    │ escalate │
-           └─┬──┘       └───┬───┘     └────┬────┘    └────┬─────┘
-             │              │  (tools always flow          │
-             ▼              └─▶ into support for   ◀───────┘
-   Model B (extractive QA)      final synthesis)      escalate_to_human
-   over knowledge_base_search                          + ticket_create
-                                       ▲
-                                       │
-                          Model C (instruction-tuned
-                             support specialist)
+```mermaid
+flowchart LR
+    U[User message] --> R{Hybrid router}
+    R -->|qa| QA[Model B: extractive QA<br/>over knowledge base]
+    R -->|tools| T[Tool layer<br/>13 tools]
+    R -->|support| S[Model C: support model]
+    R -->|escalate| E[escalate_to_human<br/>opens high-priority ticket]
+    T --> S
+    QA --> A[Answer]
+    S --> A
+    E --> A
 ```
 
-- **Router A** (`src/routers.py::baseline_router`) — hard safety/QA rules,
-  then the fine-tuned intent classifier (Model A) with a confidence
-  threshold.
-- **Router B** (`src/routers.py::llm_router`) — the support specialist model
-  run in a "routing mode" with a strict-JSON-validated response, used only
-  when Router A isn't confident.
-- **Hybrid policy** (`src/routers.py::hybrid_route`) — the production
-  decision logic combining both; see `DESIGN_DECISIONS.md` TODO 8 for the
-  exact fallback order and the real router-comparison numbers.
-- **LangGraph agent** (`src/graph.py`) — wires the hybrid router, the
-  13-tool domain layer (`src/tools.py`), Model B (`src/specialists.py::
-  run_qa_model`), and Model C (`src/specialists.py::run_support_model`)
-  into the graph above.
-- **Observability** (`src/observability.py`) — per-node timing, every tool
-  call, the routing decision, and the final answer, on every request; a real
-  Langfuse `CallbackHandler` when keys are configured, always also a local
-  `reports/traces.jsonl` record.
-- **API** (`src/api.py`) — OpenAI-compatible `/health`, `/v1/models`,
-  `/v1/chat/completions` (streaming and non-streaming), so Open WebUI (or
-  any OpenAI-compatible client) works against this service with zero
-  client-side changes.
+| Component | File | Role |
+|---|---|---|
+| Router A | `src/routers.py` | Safety and QA rules, then the Model A intent classifier (confidence threshold 0.55) |
+| Router B | `src/routers.py` | Used only when Router A is not confident; asks the support model for a routing decision as validated JSON |
+| Graph | `src/graph.py` | Wires the router, tools and answer models together |
+| Tools | `src/tools.py` | The 13 tool contracts the graph can call |
+| API | `src/api.py` | FastAPI app with OpenAI-compatible endpoints |
+| Observability | `src/observability.py` | Langfuse callback or local `reports/traces.jsonl` |
 
-## Repository layout
+### The three models
 
-```
-src/            application code (config, model_backend, routers, tools,
-                specialists, graph, observability, api)
-scripts/        dataset generation, training (Models A/B/C), router
-                experiments, the system-level golden-set report runner
-data/           knowledge base, generated training data, golden set, mock
-                ticket DB, sample uploaded files
-models/         trained artifacts (classifier, QA heuristic, LoRA adapter)
-reports/        real training/eval reports, router experiments, the
-                system golden-set report, the end-to-end verification log
-tests/          pytest suite (routing, tools, golden set, regression,
-                quality gates)
-Dockerfile, docker-compose.yml, .env.example, requirements.txt
-                deployment
-DESIGN_DECISIONS.md   the graded design-decision writeup (start here)
-```
+> [!NOTE]
+> The challenge asked for fine-tuned `distilbert-base-uncased` and `SmolLM2-135M-Instruct` models. The machine I trained on could not download from the Hugging Face Hub, so `src/model_backend.py` fell back to small local models. The code tries the pretrained checkpoints first, so on a machine with Hub access it trains those instead. The committed artifacts are the fallbacks below.
 
-## Running it
+| Model | Role | What it actually is |
+|---|---|---|
+| A | Intent classifier (8 intents) | TF-IDF (1–2-grams) + `SGDClassifier`, trained on 192 examples |
+| B | Extractive QA | TF-IDF sentence retrieval plus hand-written extraction rules, tuned on the training split. Not a neural model. |
+| C | Support responses and Router B | A 4-layer, 128-dim GPT-2 with random initialization, LoRA-tuned on 36 conversations. Too small to produce reliable free-form answers, so the graph falls back to safe templates when its output can't be grounded. |
 
-### 1. Local (no Docker)
+## Getting started
+
+### Run locally
+
+Requires Python 3.11.
 
 ```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+cp .env.example .env
 
-# Regenerate datasets and (re)train all three models. Safe to skip if
-# data/ and models/ are already populated (they are, in this submission) -
-# training is deterministic (seeded) and reproduces the same numbers.
-python3 scripts/generate_datasets.py
-python3 scripts/train_model_a.py
-python3 scripts/train_model_b.py
-python3 scripts/train_model_c.py
-
-# Router experiment comparison + threshold sweep (writes
-# reports/router_experiments.json, referenced from DESIGN_DECISIONS.md).
-python3 scripts/router_experiments.py
-
-# System-level Golden Set report (writes reports/system_golden_set_report.json).
-python3 scripts/run_system_golden_set.py
-
-# Start the API.
 uvicorn api:app --app-dir src --host 0.0.0.0 --port 8000
 ```
 
-Then, in another terminal:
+The ticket database (`data/mock_support.db`) is created with seed data on first use.
+
+### Run with Docker and Open WebUI
 
 ```bash
-curl http://localhost:8000/health
+cp .env.example .env
+docker compose up --build
+```
 
-curl -H "Authorization: Bearer local-demo-key" http://localhost:8000/v1/models
+> [!TIP]
+> Open WebUI runs on port 3000 and is already configured to use the agent at `http://support-agent:8000/v1`, so you can chat with it straight away.
 
+### Retrain the models
+
+```bash
+python scripts/generate_datasets.py
+python scripts/train_model_a.py && python scripts/train_model_b.py && python scripts/train_model_c.py
+python scripts/router_experiments.py        # writes reports/router_experiments.json
+python scripts/run_system_golden_set.py     # writes reports/system_golden_set_report.json
+```
+
+## Usage
+
+```bash
 curl -H "Authorization: Bearer local-demo-key" -H "Content-Type: application/json" \
   -d '{"model":"tuwaiq-tech-support-agent","messages":[{"role":"user","content":"According to the deployment guide, which port must be exposed?"}]}' \
   http://localhost:8000/v1/chat/completions
 ```
 
-(Default API key is `local-demo-key` — see `.env.example`. Set
-`OPENAI_API_KEY` to change it.)
+The default key is `local-demo-key`. Set `OPENAI_API_KEY` in `.env` to change it.
 
-### 2. Docker / Dokploy
+## Results
+
+All numbers are on small held-out sets, so treat them as sanity checks rather than benchmarks.
+
+| Check | Data | Result | Gate |
+|---|---|---|---|
+| Model A macro-F1 / min class recall | 24 held-out examples | 0.957 / 0.667 | ≥ 0.80 / ≥ 0.60 |
+| Model B exact match / token F1 | 7 held-out questions | 0.857 / 0.977 | ≥ 0.65 / ≥ 0.80 |
+| Model C perplexity, before → after LoRA | 6 validation conversations | 1947 → 1333 | must decrease |
+| Routing accuracy: Router A / Router B / hybrid | 17 labelled messages | 0.65 / 0.41 / 0.94 | — |
+| Golden set, end-to-end through the graph | 9 of 12 cases that can be checked automatically | 9 / 9 | 100% |
+
+> [!IMPORTANT]
+> The routing set and golden set were also used during error analysis, so the hybrid router's 0.94 is optimistic.
+
+`tests/test_quality_gates.py` reloads the saved Model A and B artifacts and re-scores them on the held-out splits. Model C is checked against its training report, because re-scoring it needs torch.
+
+## Tests
 
 ```bash
-cp .env.example .env    # edit values as needed
-docker compose up --build
+pytest
 ```
 
-This starts three services: `support-agent` (this API, port 8000),
-`postgres:16` (present for topology parity — see "Known limitations"
-below), and `open-webui` (port 3000). In Open WebUI, add a custom
-OpenAI-compatible connection with base URL `http://support-agent:8000/v1`
-(from inside the compose network) and the API key from `.env`.
+48 tests cover routing, every tool (including SQL and calculator abuse cases), the golden set through the compiled graph, two regression cases found during error analysis, and the model quality gates.
 
-Dokploy deploys this same `docker-compose.yml` directly from the Git
-repository, with environment variables set in the Dokploy dashboard rather
-than committed to the repo (see `data/kb/deploy-001.md`).
+## Limitations
 
-### Tests
-
-```bash
-python3 -m pytest tests/ -v
-```
-
-**45/45 passing** as of this submission (routing unit tests, all 13 tools,
-the full Golden Set through the real compiled graph, the two TODO-9
-regression tests, and the quality gates for all three models re-checked
-against the reports on disk).
-
-## Verified results
-
-| | |
-|---|---|
-| Model A (intent classifier) | macro F1 **0.957** (gate ≥0.80), min class recall **0.667** (gate ≥0.60) — **PASS** |
-| Model B (extractive QA) | EM **0.857**, F1 **0.977** (gate EM≥0.65, F1≥0.80) — **PASS** |
-| Model C (support specialist) | eval loss 7.574→**7.196**, perplexity 1947.3→**1333.4** — loss decreased, **PASS** |
-| Router comparison (17-example labeled set) | Router A alone 0.647, Router B alone 0.412, **Hybrid 0.941** |
-| System Golden Set (9 mechanically-checkable required cases) | **9/9 = 100%** (gate ≥100%) — see `reports/system_golden_set_report.json` |
-| pytest | **45/45 passing** |
-
-Full numbers, methodology, and the honest failure/iteration history behind
-each of these (including two modeling approaches that were tried and
-measured as failures before the ones above) are in `DESIGN_DECISIONS.md`
-and the individual `reports/*.json` files — nothing here is rounded up or
-cherry-picked from a larger set of runs.
-
-## Known limitations (disclosed, not hidden)
-
-- **No internet access to huggingface.co or the Langfuse ingestion host**
-  in this build environment — see "Important" above and
-  `DESIGN_DECISIONS.md`, "Network-access limitation," for the full offline-
-  fallback design and why it's honest rather than a shortcut.
-- **No Docker daemon in this sandbox** (`docker info` fails to connect to
-  `/var/run/docker.sock`) — `docker build` / `docker compose up` could not
-  be executed here. What *was* verified: `docker compose config` resolves
-  the compose file without error, and the exact command the Dockerfile runs
-  (`uvicorn api:app --app-dir src ...`) was run directly against the same
-  pinned `requirements.txt`, with every endpoint exercised by real `curl`
-  requests — see `reports/e2e_verification_log.txt` for the full transcript.
-- **`docker-compose.yml`'s `postgres` service isn't wired into the tool
-  layer yet** — `src/tools.py`'s ticket/SQL tools use the bundled sqlite
-  file. Disclosed and explained in `DESIGN_DECISIONS.md`, "Open WebUI
-  integration and deployment."
-- **Model C's raw generation quality is limited** — a 4-layer, 128-dim,
-  randomly-initialized GPT-2 fine-tuned on 36 conversations is not expected
-  to reliably follow exact formatting instructions on its own; the system
-  (routing + an offline-fallback safety net that returns a safe refusal
-  template rather than trusting ungrounded raw generation) is what's graded
-  end-to-end, and that does pass. See `reports/model_c_report.json`'s
-  `golden_set_note` and `DESIGN_DECISIONS.md`'s quality-gates section.
-
-## Submission checklist
-
-- [x] Model A — intent classifier, real fine-tuning, quality gate PASS
-- [x] Model B — extractive QA, real fine-tuning, quality gate PASS
-- [x] Model C — SFT + LoRA support specialist, real fine-tuning, loss/perplexity improved
-- [x] Router A (rules + classifier) and Router B (LLM router, strict JSON validation)
-- [x] Hybrid routing policy, backed by a real router-comparison experiment
-- [x] LangGraph orchestrator wiring router → {qa, tools, support, escalate}
-- [x] 13-tool domain layer, all real logic against local data (1 mock: `web_search`, as the brief allows)
-- [x] Langfuse-compatible observability with a disclosed local fallback (`reports/traces.jsonl`)
-- [x] OpenAI-compatible FastAPI service (`/health`, `/v1/models`, `/v1/chat/completions`, streaming + non-streaming)
-- [x] Docker + docker-compose (support-agent, postgres, Open WebUI); Dockerfile/compose validated (no daemon available - see limitations)
-- [x] Golden Set (12 cases, 9 mechanically gated) + quality-gate framework
-- [x] `DESIGN_DECISIONS.md` covering all 9 TODOs with real numbers
-- [x] Two regression tests from real error analysis (TODO 9), both tied to required Golden Set cases (G08, G09) that failed before the fixes
-- [x] README with architecture + run instructions (this file)
-- [x] Honest, disclosed offline-fallback backends throughout (no fabricated training logs or metrics)
+- The committed models are the small fallbacks described above, not fine-tuned transformers.
+- The evaluation sets are small: 7 to 24 examples per model.
+- `web_search` is a stub that returns no results.
+- The `postgres` service in `docker-compose.yml` is not connected to the tools; the ticket and SQL tools use SQLite.

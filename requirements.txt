@@ -1,10 +1,4 @@
-# Pinned to the exact versions this project was built and verified against
-# in this sandbox (see DESIGN_DECISIONS.md, "Network-access limitation", for
-# why training used the offline fallback path rather than the real
-# distilbert-base-uncased / SmolLM2-135M-Instruct checkpoints here - the
-# code always tries the real checkpoints first and only falls back when the
-# Hugging Face Hub is unreachable, so these same versions work unchanged on
-# a host with normal internet access).
+# Exact versions the project was last tested with.
 fastapi==0.141.1
 uvicorn[standard]==0.46.0
 pydantic==2.13.3

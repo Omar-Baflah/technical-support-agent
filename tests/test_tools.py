@@ -4,6 +4,8 @@ is invoked at least once with a realistic input and checked for a
 well-formed structured (dict) result - the contract every tool promises so
 the LangGraph agent and Langfuse traces can always inspect what a tool did.
 """
+import pytest
+
 import tools
 
 
@@ -100,6 +102,34 @@ def test_calculator_evaluates_safe_expression():
 def test_calculator_rejects_unsafe_characters():
     result = tools.calculator.invoke({"expression": "__import__('os').system('echo hi')"})
     assert result["ok"] is False
+
+
+def test_calculator_rejects_huge_exponents():
+    # With eval(), "9**9**9" would hang the worker; the AST evaluator refuses it.
+    result = tools.calculator.invoke({"expression": "9**9**9"})
+    assert result["ok"] is False
+
+
+def test_calculator_handles_power_and_unary_minus():
+    result = tools.calculator.invoke({"expression": "-2 ** 3 + 10 % 4"})
+    assert result == {"ok": True, "result": -6}
+
+
+def test_sql_query_comment_cannot_smuggle_other_tables():
+    # The old substring allowlist accepted this because "tickets" appears in the comment.
+    result = tools.sql_query.invoke({"query": "select name from sqlite_master -- tickets"})
+    assert result["ok"] is False
+
+
+def test_sql_query_connection_is_read_only():
+    import sqlite3
+
+    con = tools._connect(read_only=True)
+    try:
+        with pytest.raises(sqlite3.OperationalError):
+            con.execute("DELETE FROM tickets")
+    finally:
+        con.close()
 
 
 def test_file_search_finds_uploaded_sample_and_blocks_traversal():

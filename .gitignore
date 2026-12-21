@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local configuration and secrets
+.env
+
+# Runtime state
+data/mock_support.db
+reports/traces.jsonl
+openwebui_data/
+
+# Training checkpoints
+models/*_ckpts/
+
+# Editor and tool folders
+.claude/
+.vscode/
+.idea/
